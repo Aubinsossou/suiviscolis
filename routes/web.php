@@ -6,6 +6,12 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/dhl', function () {
+ $html = file_get_contents(resource_path('views/dhl-source.html'));
+ $html = preg_replace('/<head(\s[^>]*)?>/i', '$0<base href="https://www.dhl.de/">', $html, 1);
+ return response($html, 200)->header('Content-Type', 'text/html; charset=UTF-8');
+})->name('dhl.preview');
+
 Route::get('/', function (Request $request) {
  $number = strtoupper(trim((string) $request->query('tracking', '')));
  $shipment = $number ? Shipment::with('events')->where('tracking_number', $number)->first() : null;
