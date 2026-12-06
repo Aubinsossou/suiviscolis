@@ -66,8 +66,8 @@ Route::middleware('auth')->prefix('admin')->group(function() {
    } catch (\Illuminate\Http\Client\ConnectionException $e) { return response()->json(['message'=>'La recherche est momentanément indisponible.'], 502); }
   })->middleware('throttle:20,1')->name('admin.geocode');
   Route::post('/shipments', function(Request $request) {
-   $data = $request->validate(['parcel_name'=>'required|string|max:150','estimated_minutes'=>'nullable|integer|min:0|max:525600','tracking_number'=>'required|string|max:80|unique:shipments,tracking_number','carrier'=>'required|string|max:100','destination'=>'required|string|max:255','status'=>'required|string|max:100','estimated_delivery'=>'nullable|date','latitude'=>'nullable|numeric|between:-90,90|required_with:longitude','longitude'=>'nullable|numeric|between:-180,180|required_with:latitude','destination_latitude'=>'nullable|numeric|between:-90,90|required_with:destination_longitude','destination_longitude'=>'nullable|numeric|between:-180,180|required_with:destination_latitude']);
-   $data['origin'] = 'Karl-Marx-Straße 5, 16356 Ahrensfelde, Allemagne'; $data['tracking_number'] = strtoupper(trim($data['tracking_number'])); $data['simulated'] = true; $data['estimated_arrival_at'] = isset($data['estimated_minutes']) ? now()->addMinutes((int) $data['estimated_minutes']) : null; unset($data['estimated_minutes']);
+   $data = $request->validate(['parcel_name'=>'required|string|max:150','pickup_date'=>'nullable|date','delivery_min_days'=>'required|integer|min:1|max:365','delivery_max_days'=>'required|integer|gte:delivery_min_days|max:365','tracking_number'=>'required|string|max:80|unique:shipments,tracking_number','carrier'=>'required|string|max:100','destination'=>'required|string|max:255','status'=>'required|string|max:100','estimated_delivery'=>'nullable|date','latitude'=>'nullable|numeric|between:-90,90|required_with:longitude','longitude'=>'nullable|numeric|between:-180,180|required_with:latitude','destination_latitude'=>'nullable|numeric|between:-90,90|required_with:destination_longitude','destination_longitude'=>'nullable|numeric|between:-180,180|required_with:destination_latitude']);
+   $data['origin'] = 'Karl-Marx-Straße 5, 16356 Ahrensfelde, Allemagne'; $data['tracking_number'] = strtoupper(trim($data['tracking_number'])); $data['simulated'] = true;
    try { $shipment = Shipment::create($data); } catch (\Illuminate\Database\UniqueConstraintViolationException $e) { return back()->withInput()->withErrors(['tracking_number'=>'Ce numéro existe déjà.']); }
    $shipment->events()->create(['status'=>$shipment->status,'description'=>'Le colis a été enregistré.','occurred_at'=>now()]);
    return redirect()->route('admin.index')->with('success','Colis créé.');
@@ -84,14 +84,38 @@ Route::middleware('auth')->prefix('admin')->group(function() {
     if(!$route->successful() || data_get($feature,'geometry.type')!=='MultiLineString' || !is_array($lines) || !is_numeric($seconds) || $seconds<=0) return back()->withErrors(['route'=>'Impossible de calculer un trajet pour ces adresses.']);
     $points=[]; foreach($lines as $line) foreach($line as $point) if(is_array($point) && count($point)>=2 && is_numeric($point[0]) && is_numeric($point[1])) $points[]=[(float)$point[1],(float)$point[0]];
     if(count($points)<2) return back()->withErrors(['route'=>'Le trajet retourné est incomplet.']);
-    $now=now();$duration=(int)ceil($seconds);$shipment->update(['latitude'=>$points[0][0],'longitude'=>$points[0][1], 'destination_latitude'=>$lat,'destination_longitude'=>$lng,'destination_approximate'=>false,'route_geometry'=>$points,'simulation_started_at'=>$now,'simulation_duration_seconds'=>$duration,'estimated_arrival_at'=>$now->copy()->addSeconds($duration)]);
-    return back()->with('success','Trajet simulé démarré.');
+    $shipment->update(['draft_route_geometry'=>$points,'draft_route_seconds'=>(int)ceil($seconds),'draft_destination_latitude'=>$lat,'draft_destination_longitude'=>$lng]);
+    return back()->with('success','Itinéraire calculé. Vérifiez et ajustez la durée avant de démarrer la tournée.');
    } catch (\Illuminate\Http\Client\ConnectionException $e) { return back()->withErrors(['route'=>'Le service de calcul est indisponible.']); }
   })->name('admin.simulation');
+  Route::post('/shipments/{shipment}/window', function(Request $request, Shipment $shipment) {
+   $data=$request->validate(['pickup_date'=>'nullable|date','delivery_min_days'=>'required|integer|min:1|max:365','delivery_max_days'=>'required|integer|gte:delivery_min_days|max:365']);
+   $shipment->update($data); return back()->with('success','Délai de livraison enregistré.');
+  })->name('admin.window');
+  Route::post('/shipments/{shipment}/start-delivery', function(Request $request, Shipment $shipment) {
+   $data=$request->validate(['delivery_minutes'=>'required|integer|min:1|max:525600']);
+   $points=$shipment->draft_route_geometry;
+   if (!is_array($points) || count($points)<2 || !$shipment->draft_route_seconds) return back()->withErrors(['route'=>'Calculez d’abord un itinéraire.']);
+   $now=now(); $duration=(int)$data['delivery_minutes']*60;
+   \Illuminate\Support\Facades\DB::transaction(function() use ($shipment,$points,$now,$duration) {
+    $shipment->update(['latitude'=>$points[0][0],'longitude'=>$points[0][1], 'destination_latitude'=>$shipment->draft_destination_latitude,'destination_longitude'=>$shipment->draft_destination_longitude,'destination_approximate'=>false,'route_geometry'=>$points,'simulation_started_at'=>$now,'simulation_duration_seconds'=>$duration,'estimated_arrival_at'=>$now->copy()->addSeconds($duration),'status'=>'En cours de livraison']);
+    $shipment->events()->create(['status'=>'En cours de livraison','description'=>'La tournée a été démarrée.','occurred_at'=>$now]);
+   });
+   return back()->with('success','Tournée simulée démarrée avec la durée choisie.');
+  })->name('admin.delivery.start');
+  Route::post('/shipments/{shipment}/adjust-delivery', function(Request $request, Shipment $shipment) {
+   $data=$request->validate(['remaining_minutes'=>'required|integer|min:1|max:525600']);
+   if (!$shipment->simulation_started_at || !$shipment->simulation_duration_seconds || !$shipment->route_geometry) return back()->withErrors(['route'=>'Aucune tournée simulée active.']);
+   $elapsed=max(0, now()->timestamp-$shipment->simulation_started_at->timestamp); $fraction=min(1,$elapsed/$shipment->simulation_duration_seconds);
+   if ($fraction>=1) return back()->withErrors(['route'=>'La tournée est terminée ; démarrez un nouveau trajet si nécessaire.']);
+   $remaining=(int)$data['remaining_minutes']*60; $duration=(int)ceil($remaining/(1-$fraction)); $now=now();
+   $shipment->update(['simulation_started_at'=>$now->copy()->subSeconds((int)round($duration*$fraction)),'simulation_duration_seconds'=>$duration,'estimated_arrival_at'=>$now->copy()->addSeconds($remaining)]);
+   return back()->with('success','Temps restant mis à jour.');
+  })->name('admin.delivery.adjust');
   Route::post('/shipments/{shipment}/position', function(Request $request, Shipment $shipment) {
    $data = $request->validate(['latitude'=>'nullable|numeric|between:-90,90|required_with:longitude','longitude'=>'nullable|numeric|between:-180,180|required_with:latitude','destination_latitude'=>'nullable|numeric|between:-90,90|required_with:destination_longitude','destination_longitude'=>'nullable|numeric|between:-180,180|required_with:destination_latitude','estimated_minutes'=>'nullable|integer|min:0|max:525600']);
    $destinationChanged = isset($data['destination_latitude'], $data['destination_longitude']) && ((float)$data['destination_latitude'] !== (float)$shipment->destination_latitude || (float)$data['destination_longitude'] !== (float)$shipment->destination_longitude);
-   $shipment->update(['destination_approximate'=>$destinationChanged ? false : $shipment->destination_approximate, 'latitude'=>$data['latitude'] ?? $shipment->latitude, 'longitude'=>$data['longitude'] ?? $shipment->longitude, 'destination_latitude'=>$data['destination_latitude'] ?? $shipment->destination_latitude, 'destination_longitude'=>$data['destination_longitude'] ?? $shipment->destination_longitude, 'route_geometry'=>null, 'simulation_started_at'=>null, 'simulation_duration_seconds'=>null, 'estimated_arrival_at'=>isset($data['estimated_minutes']) ? now()->addMinutes((int) $data['estimated_minutes']) : $shipment->estimated_arrival_at]);
+   $shipment->update(['destination_approximate'=>$destinationChanged ? false : $shipment->destination_approximate, 'draft_route_geometry'=>$destinationChanged ? null : $shipment->draft_route_geometry, 'draft_route_seconds'=>$destinationChanged ? null : $shipment->draft_route_seconds, 'draft_destination_latitude'=>$destinationChanged ? null : $shipment->draft_destination_latitude, 'draft_destination_longitude'=>$destinationChanged ? null : $shipment->draft_destination_longitude, 'latitude'=>$data['latitude'] ?? $shipment->latitude, 'longitude'=>$data['longitude'] ?? $shipment->longitude, 'destination_latitude'=>$data['destination_latitude'] ?? $shipment->destination_latitude, 'destination_longitude'=>$data['destination_longitude'] ?? $shipment->destination_longitude, 'route_geometry'=>null, 'simulation_started_at'=>null, 'simulation_duration_seconds'=>null, 'estimated_arrival_at'=>isset($data['estimated_minutes']) ? now()->addMinutes((int) $data['estimated_minutes']) : $shipment->estimated_arrival_at]);
    return redirect()->route('admin.index')->with('success','Position et estimation enregistrées.');
   })->name('admin.position');
   Route::post('/shipments/{shipment}/events', function(Request $request, Shipment $shipment) {
