@@ -57,3 +57,27 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Tester les e-mails avec MailDev
+
+MailDev capture les messages localement : il ne les remet pas aux destinataires réels. Après `npm install`, lancer `npm run maildev` et ouvrir http://127.0.0.1:1180. Dans le fichier `.env` local, utiliser `MAIL_MAILER=smtp`, `MAIL_HOST=127.0.0.1`, `MAIL_PORT=1125`, `MAIL_SCHEME=null`, `MAIL_USERNAME=null`, `MAIL_PASSWORD=null` et une adresse d’expéditeur de test, puis exécuter `php artisan config:clear`.
+
+Depuis l’administration, calculez le trajet, renseignez l’adresse e-mail du destinataire et cochez « Envoyer un e-mail » avant de démarrer la tournée. Sans cette case, aucun message n’est envoyé. Un statut accepté signifie que le serveur SMTP a accepté le message, pas que la livraison réelle a eu lieu. En cas de résultat inconnu, vérifiez MailDev avant de réessayer pour éviter les doublons. Pour l’envoi réel, un fournisseur tel que Resend, un domaine vérifié et une configuration adaptée sont nécessaires.
+
+## Utilisation et exploitation
+
+Exécuter `php artisan migrate` après installation ou mise à jour. Dans l’administration, créer les comptes d’équipe et attribuer les colis aux livreurs. L’espace livreur est accessible à `/livreur/connexion` ; l’espace employé à `/equipe/connexion`. Le suivi est accessible avec le numéro de suivi. Un code postal de livraison doit être enregistré pour vérifier les demandes de modification ; celles-ci doivent être examinées avant traitement ; le code de confirmation à six chiffres est généré dans l’administration et doit être transmis au destinataire par un moyen sûr. La preuve de livraison enregistre la confirmation par code, sans signature ni vérification d’identité.
+
+La commande `php artisan arkonago:backup` crée une copie locale cohérente d’une base SQLite dans `storage/app/private/backups`. Elle ne configure ni sauvegarde automatique ni copie hors site : conserver une copie chiffrée hors serveur, prévoir sa rotation et tester la restauration avant la mise en production. La commande ne prend pas en charge les autres moteurs de base de données.
+
+Le diagnostic dans l’administration contrôle l’accès à la base et affiche la configuration de messagerie ; il ne prouve pas la délivrabilité des messages ni la disponibilité publique du site. Avant exploitation réelle, configurer l’hébergement et `APP_URL`, les services e-mail, la surveillance externe, les sauvegardes hors site, les pages légales et les mesures de sécurité adaptées.
+
+## Demandes d’expédition et tarifs
+
+Les clients connectés peuvent préparer une demande depuis `/expedier`. Le prix est calculé côté serveur, revu avant confirmation et recalculé si la grille change. La confirmation ne prélève aucun paiement et ne garantit pas la prise en charge. L’équipe examine la demande dans `/admin/expeditions` et peut ensuite créer un colis et son numéro de suivi.
+
+Pour installer les tarifs provisoires Allemagne, exécuter `php artisan db:seed --class=ShippingRateSeeder`. Les tarifs initiaux s’appliquent uniquement aux expéditions DE → DE. Les limites initiales sont de 5 kg et 60 × 40 × 40 cm pour 6,99 € TTC, puis de 20 kg et 100 × 60 × 60 cm pour 10,99 € TTC. Le tarif applicable le moins cher est retenu. Ces paramètres doivent être vérifiés puis peuvent être modifiés dans l’administration avant exploitation ; aucun tarif n’est configuré pour les autres pays.
+
+## Resend par SMTP
+
+Après vérification du domaine dans Resend et création d’une clé API, renseigner dans le fichier `.env` local ou les secrets du serveur `MAIL_MAILER=resend_smtp`, `RESEND_API_KEY` et `MAIL_FROM_ADDRESS=kontakt@arkonago.de`. Le transport utilise `smtp.resend.com`, le port 465 et TLS. Ne pas ajouter la clé au dépôt Git. Exécuter `php artisan config:clear` après modification. Pour revenir à MailDev, utiliser la configuration SMTP locale décrite ci-dessus. Une adresse d’envoi ne crée pas une boîte de réception. Tester la réception réelle avant mise en service.

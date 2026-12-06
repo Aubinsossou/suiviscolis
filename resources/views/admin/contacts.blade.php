@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('content')
+<h1>Messages et demandes professionnelles</h1><p><a href="{{ route('admin.index') }}">← Retour à l’administration</a></p>
+@if(session('success'))<p class="success">{{ session('success') }}</p>@endif
+@forelse($contacts as $contact)<article class="box"><h2>{{ $contact->type === 'professionnel' ? 'Devenir client professionnel' : ($contact->type === 'contact_professionnel' ? 'Contact professionnel' : 'Contact général') }} · {{ $contact->subject }}</h2><p class="sub">{{ $contact->created_at->format('d/m/Y H:i') }} · {{ $contact->status }}</p><p><strong>{{ $contact->name }}</strong>@if($contact->company) · {{ $contact->company }}@endif<br><a href="mailto:{{ $contact->email }}">{{ $contact->email }}</a><br>{{ $contact->phone }}</p><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ $contact->message }}</p><form method="post" action="{{ route('admin.contacts.status',$contact) }}">@csrf<label for="status-{{ $contact->id }}">Statut</label><select id="status-{{ $contact->id }}" name="status"><option value="nouveau" @selected($contact->status==='nouveau')>Nouveau</option><option value="en_cours" @selected($contact->status==='en_cours')>En cours</option><option value="traite" @selected($contact->status==='traite')>Traité</option></select><p><button>Enregistrer</button></p></form></article>@empty<p>Aucune demande pour le moment.</p>@endforelse
+{{ $contacts->links() }}
+@endsection
