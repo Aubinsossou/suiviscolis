@@ -18,6 +18,8 @@ Route::get('/', function (Request $request) {
  return view('tracking', compact('number', 'shipment') + ['searched' => $number !== '']);
 })->name('tracking');
 
+Route::get('/informations/{slug}', function (string $slug) { $page = config('legal.'.$slug); abort_unless(is_array($page), 404); return view('legal', compact('page')); })->where('slug', '[a-z-]+')->name('legal.show');
+
 Route::get('/signalement/{shipment:tracking_number}', function(Shipment $shipment) { return view('report', compact('shipment')); })->name('report.create');
 Route::post('/signalement/{shipment:tracking_number}', function(Request $request, Shipment $shipment) {
  $data=$request->validate(['email'=>'required|email|max:255','message'=>'required|string|min:10|max:2000']);
