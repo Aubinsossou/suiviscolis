@@ -460,4 +460,4 @@ $pages['conditions-utilisation']['sections'][] = ['7. Confirmation de la remise 
  'Le justificatif reflète les informations enregistrées dans le système. La validation du code n’établit pas à elle seule l’identité de la personne, l’existence d’une signature ni le contenu du colis. Les éventuelles contestations sont examinées selon les circonstances et les conditions applicables, sans exclure les droits impératifs du client.',
  'L’envoi d’une notification ou d’un justificatif dépend notamment de la présence d’une adresse e-mail valide et du fonctionnement de la messagerie. La confirmation de la livraison et la remise d’un e-mail sont deux événements distincts ; en cas de difficulté, contactez notre équipe.'
 ]];
-return $pages;
+return json_decode(file_get_contents(config_path('legal-de.json')), true, 512, JSON_THROW_ON_ERROR);

@@ -22,107 +22,112 @@ Route::get('/dhl', function () {
 })->name('dhl.preview');
 
 Route::get('/', function (Request $request) {
- $number = strtoupper(trim((string) $request->query('tracking', '')));
+ $number = strtoupper(trim((string) $request->query('sendungsnummer', $request->query('tracking', ''))));
  $shipment = $number ? Shipment::with('events')->where('tracking_number', $number)->first() : null;
 
  $window=$shipment?->deliveryWindow();
- $etaFallback=$window ? 'Du '.$window[0]->format('d/m/Y').' au '.$window[1]->format('d/m/Y') : ($shipment?->estimated_delivery?->format('d/m/Y') ?? 'À confirmer');
- $mapData=$shipment ? ['name'=>$shipment->parcel_name ?: 'Colis '.$shipment->tracking_number, 'originFallback'=>$shipment->origin === 'Karl-Marx-Straße 5, 16356 Ahrensfelde, Allemagne', 'origin'=>$shipment->origin, 'destination'=>$shipment->destination, 'lat'=>$shipment->latitude === null ? null : (float)$shipment->latitude, 'lng'=>$shipment->longitude === null ? null : (float)$shipment->longitude, 'destApprox'=>(bool)$shipment->destination_approximate, 'destLat'=>$shipment->destination_latitude === null ? null : (float)$shipment->destination_latitude, 'destLng'=>$shipment->destination_longitude === null ? null : (float)$shipment->destination_longitude, 'route'=>$shipment->route_geometry, 'started'=>$shipment->simulation_started_at?->toIso8601String(), 'duration'=>$shipment->simulation_duration_seconds] : null;
+ $etaFallback=$window ? 'Vom '.$window[0]->format('d.m.Y').' bis '.$window[1]->format('d.m.Y') : ($shipment?->estimated_delivery?->format('d/m/Y') ?? 'Noch zu bestätigen');
+ $mapData=$shipment ? ['name'=>$shipment->parcel_name ?: 'Paket '.$shipment->tracking_number, 'originFallback'=>$shipment->origin === 'Karl-Marx-Straße 5, 16356 Ahrensfelde, Allemagne', 'origin'=>str_replace(', Allemagne', ', Deutschland', $shipment->origin), 'destination'=>str_replace(', Allemagne', ', Deutschland', $shipment->destination), 'lat'=>$shipment->latitude === null ? null : (float)$shipment->latitude, 'lng'=>$shipment->longitude === null ? null : (float)$shipment->longitude, 'destApprox'=>(bool)$shipment->destination_approximate, 'destLat'=>$shipment->destination_latitude === null ? null : (float)$shipment->destination_latitude, 'destLng'=>$shipment->destination_longitude === null ? null : (float)$shipment->destination_longitude, 'route'=>$shipment->route_geometry, 'started'=>$shipment->simulation_started_at?->toIso8601String(), 'duration'=>$shipment->simulation_duration_seconds] : null;
  $organization=['@context'=>'https://schema.org','@type'=>'Organization','name'=>'ArkonaGo','url'=>rtrim(config('seo.site_url'),'/').'/', 'logo'=>rtrim(config('seo.site_url'),'/').'/images/arkonago.png'];
  return view('tracking', compact('number', 'shipment', 'etaFallback', 'mapData', 'organization') + ['searched' => $number !== '']);
 })->name('tracking');
 
-Route::post('/suivi/{shipment:tracking_number}/demande', function(Request $request, Shipment $shipment) {
+Route::post('/sendung/{shipment:tracking_number}/anfrage', function(Request $request, Shipment $shipment) {
  $validator=\Illuminate\Support\Facades\Validator::make($request->all(),['type'=>'required|in:changement_date,instruction','requested_date'=>'nullable|date|after_or_equal:today|required_if:type,changement_date','message'=>'required|string|min:5|max:1000','postal_code'=>'required|string|min:2|max:20|regex:/^[\pL\pN][\pL\pN\s-]*$/u']);
- if($validator->fails()) return redirect()->route('tracking',['tracking'=>$shipment->tracking_number])->withErrors($validator)->withInput($request->except('postal_code'))->withFragment('demande');
+ if($validator->fails()) return redirect()->route('tracking',['sendungsnummer'=>$shipment->tracking_number])->withErrors($validator)->withInput($request->except('postal_code'))->withFragment('anfrage');
  $data=$validator->validated();$postal=strtoupper(preg_replace('/[\s-]+/u','',trim($data['postal_code'])));
- if(!$shipment->postal_code_hash || !Hash::check($postal,$shipment->postal_code_hash)) return redirect()->route('tracking',['tracking'=>$shipment->tracking_number])->withErrors(['postal_code'=>'Vérification impossible. Vérifiez le code postal ou contactez le service client.'])->withInput($request->except('postal_code'))->withFragment('demande');
+ if(!$shipment->postal_code_hash || !Hash::check($postal,$shipment->postal_code_hash)) return redirect()->route('tracking',['sendungsnummer'=>$shipment->tracking_number])->withErrors(['postal_code'=>'Die Überprüfung ist fehlgeschlagen. Bitte prüfen Sie die Postleitzahl oder kontaktieren Sie den Kundenservice.'])->withInput($request->except('postal_code'))->withFragment('anfrage');
  unset($data['postal_code']); \App\Models\DeliveryRequest::create($data+['shipment_id'=>$shipment->id]);
- return redirect()->route('tracking',['tracking'=>$shipment->tracking_number])->with('report_success','Votre demande a été enregistrée. Elle reste à examiner par notre équipe.')->withFragment('carte');
+ return redirect()->route('tracking',['sendungsnummer'=>$shipment->tracking_number])->with('report_success','Ihre Anfrage wurde gespeichert und wird von unserem Team geprüft.')->withFragment('karte');
 })->middleware('throttle:5,10')->name('tracking.request');
 
-Route::get('/suivi/{shipment:tracking_number}/preuve', function(Request $request, Shipment $shipment) {
+Route::get('/sendung/{shipment:tracking_number}/zustellnachweis', function(Request $request, Shipment $shipment) {
  $user=$request->user();
  abort_unless($user && $user->role==='customer' && $user->is_active && $user->hasVerifiedEmail() && $shipment->recipient_email && strcasecmp($user->email,$shipment->recipient_email)===0,403);
  $proof=\App\Models\DeliveryProof::where('shipment_id',$shipment->id)->firstOrFail();$driver=User::find($proof->driver_id);
  return response()->view('admin.delivery-proof',compact('shipment','proof','driver'))->header('Cache-Control','private, no-store');
 })->name('tracking.proof');
 
-Route::get('/informations/{slug}', function (string $slug) { $page = config('legal.'.$slug); abort_unless(is_array($page), 404); return view('legal', compact('page', 'slug')); })->where('slug', '[a-z-]+')->name('legal.show');
+Route::get('/informationen/{slug}', function (string $slug) { $key=config('legal-routes.'.$slug); $page=$key ? config('legal.'.$key) : null; abort_unless(is_array($page),404); return view('legal', compact('page','slug')); })->where('slug','[a-z-]+')->name('legal.show');
+Route::get('/informations/{slug}', function(string $slug) { $translated=array_search($slug,config('legal-routes'),true); abort_if($translated===false,404); return redirect()->route('legal.show',['slug'=>$translated],301); });
 
-Route::get('/contact', fn()=>view('contact.form', ['professional'=>false,'professionalContact'=>false]))->name('contact.form');
-Route::get('/devenir-client-professionnel', fn()=>view('contact.form', ['professional'=>true,'professionalContact'=>false]))->name('contact.professional');
-Route::get('/contact-professionnel', fn()=>view('contact.form', ['professional'=>false,'professionalContact'=>true]))->name('contact.business');
-Route::post('/contact', function(Request $request) {
+foreach (['/contact'=>'/kontakt','/contact-professionnel'=>'/geschaeftskunden-kontakt','/devenir-client-professionnel'=>'/geschaeftskunde-werden','/expedier'=>'/versand','/compte'=>'/konto','/compte/connexion'=>'/konto/anmelden','/compte/inscription'=>'/konto/registrieren','/compte/mot-de-passe-oublie'=>'/konto/passwort-vergessen'] as $oldPath=>$newPath) { Route::redirect($oldPath,$newPath,301); }
+Route::get('/signalement/{shipment:tracking_number}', fn(Shipment $shipment)=>redirect()->route('report.create',$shipment->tracking_number,301));
+Route::get('/compte/reinitialiser/{token}', fn(Request $request,string $token)=>redirect()->route('password.reset',['token'=>$token,'email'=>$request->query('email')],301));
+Route::get('/suivi/{shipment:tracking_number}/preuve', fn(Shipment $shipment)=>redirect()->route('tracking.proof',$shipment->tracking_number,301));
+Route::get('/kontakt', fn()=>view('contact.form', ['professional'=>false,'professionalContact'=>false]))->name('contact.form');
+Route::get('/geschaeftskunde-werden', fn()=>view('contact.form', ['professional'=>true,'professionalContact'=>false]))->name('contact.professional');
+Route::get('/geschaeftskunden-kontakt', fn()=>view('contact.form', ['professional'=>false,'professionalContact'=>true]))->name('contact.business');
+Route::post('/kontakt', function(Request $request) {
  $data=$request->validate(['type'=>'required|in:contact,professionnel,contact_professionnel','name'=>'required|string|max:150','email'=>'required|email|max:255','phone'=>'required|string|max:40','company'=>'required_if:type,professionnel,contact_professionnel|nullable|string|max:150','subject'=>'required|string|max:150','message'=>'required|string|min:10|max:3000','privacy'=>'accepted']);
  unset($data['privacy']); \App\Models\ContactRequest::create($data);
- return redirect()->route($data['type']==='professionnel' ? 'contact.professional' : ($data['type']==='contact_professionnel' ? 'contact.business' : 'contact.form'))->with('contact_success','Votre demande a bien été enregistrée. Notre équipe pourra vous répondre aux coordonnées indiquées.');
+ return redirect()->route($data['type']==='professionnel' ? 'contact.professional' : ($data['type']==='contact_professionnel' ? 'contact.business' : 'contact.form'))->with('contact_success','Ihre Anfrage wurde gespeichert. Unser Team kann Sie unter den angegebenen Kontaktdaten erreichen.');
 })->middleware('throttle:5,10')->name('contact.store');
 
-Route::get('/signalement/{shipment:tracking_number}', function(Shipment $shipment) { return view('report', compact('shipment')); })->name('report.create');
-Route::post('/signalement/{shipment:tracking_number}', function(Request $request, Shipment $shipment) {
+Route::get('/meldung/{shipment:tracking_number}', function(Shipment $shipment) { return view('report', compact('shipment')); })->name('report.create');
+Route::post('/meldung/{shipment:tracking_number}', function(Request $request, Shipment $shipment) {
  $data=$request->validate(['email'=>'required|email|max:255','message'=>'required|string|min:10|max:2000']);
  $shipment->reports()->create($data);
- return redirect()->route('tracking',['tracking'=>$shipment->tracking_number])->with('report_success','Votre signalement a bien été enregistré. Notre équipe pourra vous contacter à l’adresse indiquée.');
+ return redirect()->route('tracking',['sendungsnummer'=>$shipment->tracking_number])->with('report_success','Ihre Meldung wurde gespeichert. Unser Team kann Sie unter der angegebenen Adresse kontaktieren.');
 })->middleware('throttle:5,10')->name('report.store');
 
-Route::middleware(\App\Http\Middleware\EnsureCustomer::class)->prefix('expedier')->group(function() {
+Route::middleware(\App\Http\Middleware\EnsureCustomer::class)->prefix('versand')->group(function() {
  Route::get('/',fn()=>view('shipping.form',['rates'=>\App\Models\ShippingRate::where('active',true)->orderBy('price_cents')->get()]))->name('shipping.form');
- Route::post('/devis', function(Request $request, \App\Services\ShippingRateCalculator $calculator) {
+ Route::post('/angebot', function(Request $request, \App\Services\ShippingRateCalculator $calculator) {
   $data=$request->validate(['sender_name'=>'required|string|max:150','sender_email'=>'required|email|max:255','sender_phone'=>'required|string|max:40','sender_address'=>'required|string|max:255','sender_postal_code'=>'required|string|max:20','sender_city'=>'required|string|max:100','sender_country'=>'required|string|size:2|regex:/^[A-Za-z]{2}$/','recipient_name'=>'required|string|max:150','recipient_email'=>'required|email|max:255','recipient_phone'=>'required|string|max:40','recipient_address'=>'required|string|max:255','recipient_postal_code'=>'required|string|min:2|max:20|regex:/^[\pL\pN][\pL\pN\s-]*$/u','recipient_city'=>'required|string|max:100','recipient_country'=>'required|string|size:2|regex:/^[A-Za-z]{2}$/','contents'=>'required|string|max:255','weight_kg'=>'required|numeric|between:0.01,999999.99|decimal:0,2','length_cm'=>'required|numeric|between:0.01,999999.99|decimal:0,2','width_cm'=>'required|numeric|between:0.01,999999.99|decimal:0,2','height_cm'=>'required|numeric|between:0.01,999999.99|decimal:0,2','notes'=>'required|string|max:1000']);
   $data['sender_country']=strtoupper($data['sender_country']);$data['recipient_country']=strtoupper($data['recipient_country']);$rate=$calculator->find($data);
-  if(!$rate) return back()->withInput()->withErrors(['rate'=>'Aucun tarif disponible pour ce pays, ce poids et ces dimensions.']);
+  if(!$rate) return back()->withInput()->withErrors(['rate'=>'Für dieses Land, Gewicht und diese Abmessungen ist kein Tarif verfügbar.']);
   $request->session()->put('shipping_quote',['user_id'=>$request->user()->id,'data'=>$data,'rate_id'=>$rate->id,'price_cents'=>$rate->price_cents,'tax_type'=>$rate->tax_type,'token'=>(string)\Illuminate\Support\Str::uuid(),'expires'=>now()->addMinutes(30)->timestamp]);
   return redirect()->route('shipping.review');
  })->middleware('throttle:15,10')->name('shipping.quote');
- Route::get('/recapitulatif', function(Request $request) {
-  $quote=$request->session()->get('shipping_quote');if(!$quote || $quote['user_id']!==$request->user()->id || $quote['expires']<=now()->timestamp) return redirect()->route('shipping.form')->withErrors(['rate'=>'Votre devis a expiré. Veuillez recommencer.']);
+ Route::get('/zusammenfassung', function(Request $request) {
+  $quote=$request->session()->get('shipping_quote');if(!$quote || $quote['user_id']!==$request->user()->id || $quote['expires']<=now()->timestamp) return redirect()->route('shipping.form')->withErrors(['rate'=>'Ihr Angebot ist abgelaufen. Bitte beginnen Sie erneut.']);
   return view('shipping.review',compact('quote'));
  })->name('shipping.review');
- Route::post('/confirmer', function(Request $request, \App\Services\ShippingRateCalculator $calculator) {
-  $quote=$request->session()->get('shipping_quote');if(!$quote || $quote['user_id']!==$request->user()->id || $quote['expires']<=now()->timestamp) return redirect()->route('shipping.form')->withErrors(['rate'=>'Votre devis a expiré. Veuillez recommencer.']);
-  foreach(['sender_phone','recipient_email','recipient_phone','notes'] as $field) { if(empty(trim((string)($quote['data'][$field] ?? '')))) { $request->session()->forget('shipping_quote'); return redirect()->route('shipping.form')->withInput($quote['data'])->withErrors([$field=>'Ce champ est obligatoire. Veuillez compléter votre demande.']); } }
+ Route::post('/bestaetigen', function(Request $request, \App\Services\ShippingRateCalculator $calculator) {
+  $quote=$request->session()->get('shipping_quote');if(!$quote || $quote['user_id']!==$request->user()->id || $quote['expires']<=now()->timestamp) return redirect()->route('shipping.form')->withErrors(['rate'=>'Ihr Angebot ist abgelaufen. Bitte beginnen Sie erneut.']);
+  foreach(['sender_phone','recipient_email','recipient_phone','notes'] as $field) { if(empty(trim((string)($quote['data'][$field] ?? '')))) { $request->session()->forget('shipping_quote'); return redirect()->route('shipping.form')->withInput($quote['data'])->withErrors([$field=>'Dieses Feld ist erforderlich. Bitte vervollständigen Sie Ihre Anfrage.']); } }
   $order=\Illuminate\Support\Facades\DB::transaction(function() use($calculator,$quote,$request) {
    $rate=$calculator->find($quote['data'],true);
    if(!$rate || $rate->id!==$quote['rate_id'] || $rate->price_cents!==$quote['price_cents'] || $rate->tax_type!==$quote['tax_type']) return null;
    return \App\Models\ShippingRequest::firstOrCreate(['quote_token'=>$quote['token'],'user_id'=>$request->user()->id],$quote['data']+['reference'=>'EXP-'.strtoupper(bin2hex(random_bytes(8))),'rate_id'=>$rate->id,'price_cents'=>$rate->price_cents,'tax_type'=>$rate->tax_type,'rate_name'=>$rate->name,'status'=>'nouvelle']);
   });
-  if(!$order) { $request->session()->forget('shipping_quote'); return redirect()->route('shipping.form')->withInput($quote['data'])->withErrors(['rate'=>'Le tarif a changé ou n’est plus disponible. Veuillez recalculer avant de confirmer.']); }
+  if(!$order) { $request->session()->forget('shipping_quote'); return redirect()->route('shipping.form')->withInput($quote['data'])->withErrors(['rate'=>'Der Tarif hat sich geändert oder ist nicht mehr verfügbar. Bitte berechnen Sie den Preis erneut.']); }
   $request->session()->forget('shipping_quote');return redirect()->route('shipping.confirmation')->with('shipping_reference',$order->reference);
  })->middleware('throttle:5,10')->name('shipping.confirm');
- Route::get('/demandes/{shippingRequest}/document', function(Request $request, \App\Models\ShippingRequest $shippingRequest) { abort_unless($shippingRequest->user_id === $request->user()->id,403); return response()->view('shipping.document',['order'=>$shippingRequest])->header('Cache-Control','private, no-store'); })->name('shipping.document');
- Route::get('/confirmation', function(Request $request) { $reference=$request->session()->get('shipping_reference'); if(!$reference) return redirect()->route('shipping.form'); return view('shipping.confirmation',compact('reference')); })->name('shipping.confirmation');
+ Route::get('/anfragen/{shippingRequest}/dokument', function(Request $request, \App\Models\ShippingRequest $shippingRequest) { abort_unless($shippingRequest->user_id === $request->user()->id,403); return response()->view('shipping.document',['order'=>$shippingRequest])->header('Cache-Control','private, no-store'); })->name('shipping.document');
+ Route::get('/bestaetigung', function(Request $request) { $reference=$request->session()->get('shipping_reference'); if(!$reference) return redirect()->route('shipping.form'); return view('shipping.confirmation',compact('reference')); })->name('shipping.confirmation');
 });
 
-Route::get('/compte/inscription', fn() => view('account.register'))->name('account.register');
-Route::post('/compte/inscription', function(Request $request) {
+Route::get('/konto/registrieren', fn() => view('account.register'))->name('account.register');
+Route::post('/konto/registrieren', function(Request $request) {
  $data=$request->validate(['name'=>'required|string|max:100','email'=>'required|email|max:255|unique:users,email','password'=>'required|string|min:12|confirmed']);
- $user=User::create($data); auth()->login($user); $request->session()->regenerate(); try { $user->sendEmailVerificationNotification(); } catch (\Throwable $e) { report($e); } return redirect()->route($request->session()->pull('customer.shipping_intended') ? 'shipping.form' : 'account.index')->with('notice','Compte créé. Vérifiez votre adresse e-mail ; si le message ne parvient pas, demandez un nouvel envoi.');
+ $user=User::create($data); auth()->login($user); $request->session()->regenerate(); try { $user->sendEmailVerificationNotification(); } catch (\Throwable $e) { report($e); } return redirect()->route($request->session()->pull('customer.shipping_intended') ? 'shipping.form' : 'account.index')->with('notice','Ihr Konto wurde erstellt. Bitte bestätigen Sie Ihre E-Mail-Adresse. Falls die Nachricht nicht ankommt, fordern Sie einen neuen Link an.');
 })->middleware('throttle:5,1');
-Route::get('/compte/connexion', fn() => view('account.login'))->name('account.login');
-Route::post('/compte/connexion', function(Request $request) {
+Route::get('/konto/anmelden', fn() => view('account.login'))->name('account.login');
+Route::post('/konto/anmelden', function(Request $request) {
  $credentials=$request->validate(['email'=>'required|email','password'=>'required|string']);
  if(auth()->attempt($credentials+['is_admin'=>false,'role'=>'customer','is_active'=>true])) { $request->session()->regenerate(); return redirect()->route($request->session()->pull('customer.shipping_intended') ? 'shipping.form' : 'account.index'); }
- return back()->withErrors(['email'=>'Identifiants incorrects.'])->onlyInput('email');
+ return back()->withErrors(['email'=>'Ungültige Anmeldedaten.'])->onlyInput('email');
 })->middleware('throttle:5,1');
-Route::get('/compte/mot-de-passe-oublie', fn()=>view('account.forgot-password'))->name('password.request');
-Route::post('/compte/mot-de-passe-oublie', function(Request $request) {
+Route::get('/konto/passwort-vergessen', fn()=>view('account.forgot-password'))->name('password.request');
+Route::post('/konto/passwort-vergessen', function(Request $request) {
  $data=$request->validate(['email'=>'required|email|max:255']);
  if (User::where('email',$data['email'])->where('role','customer')->where('is_admin',false)->exists()) { try { \Illuminate\Support\Facades\Password::sendResetLink($data); } catch(\Throwable $e) { report($e); } }
- return back()->with('notice','Si un compte client correspond à cette adresse et que la messagerie est configurée, un lien de réinitialisation sera envoyé.');
+ return back()->with('notice','Wenn ein Kundenkonto mit dieser Adresse besteht, wird ein Link zum Zurücksetzen des Passworts gesendet.');
 })->middleware('throttle:5,10')->name('password.email');
-Route::get('/compte/reinitialiser/{token}', fn(Request $request,string $token)=>view('account.reset-password',['token'=>$token,'email'=>$request->query('email')]))->name('password.reset');
-Route::post('/compte/reinitialiser', function(Request $request) {
+Route::get('/konto/passwort-zuruecksetzen/{token}', fn(Request $request,string $token)=>view('account.reset-password',['token'=>$token,'email'=>$request->query('email')]))->name('password.reset');
+Route::post('/konto/passwort-zuruecksetzen', function(Request $request) {
  $data=$request->validate(['token'=>'required|string','email'=>'required|email','password'=>'required|string|min:12|confirmed']);
- if(!User::where('email',$data['email'])->where('role','customer')->where('is_admin',false)->exists()) return back()->withErrors(['email'=>'Le lien est invalide ou expiré.']);
+ if(!User::where('email',$data['email'])->where('role','customer')->where('is_admin',false)->exists()) return back()->withErrors(['email'=>'Der Link ist ungültig oder abgelaufen.']);
  $result=\Illuminate\Support\Facades\Password::reset($data, function(User $user,string $password){$user->forceFill(['password'=>$password,'remember_token'=>\Illuminate\Support\Str::random(60)])->save();event(new \Illuminate\Auth\Events\PasswordReset($user));});
- if($result===\Illuminate\Support\Facades\Password::PASSWORD_RESET) return redirect()->route('account.login')->with('notice','Mot de passe réinitialisé.');
- return back()->withErrors(['email'=>'Le lien est invalide ou expiré.']);
+ if($result===\Illuminate\Support\Facades\Password::PASSWORD_RESET) return redirect()->route('account.login')->with('notice','Ihr Passwort wurde zurückgesetzt.');
+ return back()->withErrors(['email'=>'Der Link ist ungültig oder abgelaufen.']);
 })->middleware('throttle:5,10')->name('password.update');
-Route::get('/compte/verifier/{id}/{hash}', function(\Illuminate\Foundation\Auth\EmailVerificationRequest $request) { $request->fulfill(); return redirect()->route('account.index')->with('notice','Adresse e-mail vérifiée.'); })->middleware(['auth','signed','throttle:6,1'])->name('verification.verify');
-Route::post('/compte/verifier/renvoyer', function(Request $request) { if(!auth()->check()) return redirect()->route('account.login'); if(!$request->user()->hasVerifiedEmail()) { try{$request->user()->sendEmailVerificationNotification();}catch(\Throwable $e){report($e);return back()->withErrors(['email'=>'L’envoi ne peut pas être confirmé. Vérifiez la messagerie.']);} } return back()->with('notice','Si nécessaire, un message de vérification a été demandé.'); })->middleware('throttle:3,10')->name('verification.send');
-Route::get('/compte', function(Request $request) { if(!auth()->check()) return redirect()->route('account.login'); $user=$request->user(); $shippingRequests=($user->role==='customer' && !$user->is_admin) ? \App\Models\ShippingRequest::where('user_id',$user->id)->with('shipment')->latest()->get() : collect(); $shipments=($user->role==='customer' && !$user->is_admin && $user->hasVerifiedEmail()) ? Shipment::where('recipient_email',$user->email)->latest()->get() : collect(); return view('account.index',compact('shipments','shippingRequests')); })->name('account.index');
-Route::post('/compte/deconnexion', function(Request $request) { auth()->logout(); $request->session()->invalidate(); $request->session()->regenerateToken(); return redirect('/'); })->name('account.logout');
+Route::get('/konto/verifizieren/{id}/{hash}', function(\Illuminate\Foundation\Auth\EmailVerificationRequest $request) { $request->fulfill(); return redirect()->route('account.index')->with('notice','Ihre E-Mail-Adresse wurde bestätigt.'); })->middleware(['auth','signed','throttle:6,1'])->name('verification.verify');
+Route::post('/konto/verifizieren/renvoyer', function(Request $request) { if(!auth()->check()) return redirect()->route('account.login'); if(!$request->user()->hasVerifiedEmail()) { try{$request->user()->sendEmailVerificationNotification();}catch(\Throwable $e){report($e);return back()->withErrors(['email'=>'Der Versand konnte nicht bestätigt werden. Bitte überprüfen Sie die E-Mail-Konfiguration.']);} } return back()->with('notice','Falls erforderlich, wurde eine Bestätigungsnachricht angefordert.'); })->middleware('throttle:3,10')->name('verification.send');
+Route::get('/konto', function(Request $request) { if(!auth()->check()) return redirect()->route('account.login'); $user=$request->user(); $shippingRequests=($user->role==='customer' && !$user->is_admin) ? \App\Models\ShippingRequest::where('user_id',$user->id)->with('shipment')->latest()->get() : collect(); $shipments=($user->role==='customer' && !$user->is_admin && $user->hasVerifiedEmail()) ? Shipment::where('recipient_email',$user->email)->latest()->get() : collect(); return view('account.index',compact('shipments','shippingRequests')); })->name('account.index');
+Route::post('/konto/abmelden', function(Request $request) { auth()->logout(); $request->session()->invalidate(); $request->session()->regenerateToken(); return redirect('/'); })->name('account.logout');
 
 Route::get('/admin/login', fn() => view('admin.login'))->name('login');
 Route::post('/admin/login', function(Request $request) {

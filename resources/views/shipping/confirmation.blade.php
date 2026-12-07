@@ -1,7 +1,7 @@
 @extends('shipping.layout')
-@section('title', 'Demande enregistrée')
-@section('heading', 'Demande enregistrée')
-@section('subtitle', 'Votre demande a été transmise à notre équipe.')
+@section('title', 'Anfrage gespeichert')
+@section('heading', 'Anfrage gespeichert')
+@section('subtitle', 'Ihre Anfrage wurde an unser Team übermittelt.')
 @section('content')
-<div class="box"><h2>Votre référence : {{ $reference }}</h2><p>Conservez cette référence. Votre demande sera examinée ; elle ne confirme pas encore la prise en charge du colis.</p><p>Dépôt prévu : Lindenallee 26, 17213 Malchow, Allemagne. Notre équipe vous indiquera les modalités avant votre déplacement.</p><p>Le numéro de suivi sera créé lorsque l’équipe enregistrera le colis.</p><p><a href="{{ route('account.index') }}">Voir mes demandes dans mon compte</a></p><a href="{{ route('shipping.form') }}">Faire une autre demande</a></div>
+<div class="box"><h2>Ihre Referenz: {{ $reference }}</h2><p>Behalten Sie diese Referenz. Ihre Anfrage wird geprüft. Die Annahme des Pakets ist damit noch nicht bestätigt.</p><p>Geplantes Depot: Lindenallee 26, 17213 Malchow, Deutschland. Unser Team teilt Ihnen vor Ihrem Besuch die Einzelheiten mit.</p><p>Die Sendungsverfolgungsnummer wird erstellt, wenn das Team das Paket registriert.</p><p><a href="{{ route('account.index') }}">Sehen Sie sich meine Anfragen in meinem Konto an</a></p><a href="{{ route('shipping.form') }}">Stellen Sie eine weitere Anfrage</a></div>
 @endsection

@@ -6,13 +6,13 @@ use Tests\TestCase;
 class ContactFlowTest extends TestCase {
  use RefreshDatabase;
  public function test_pages_and_distinct_footer_links_render(): void {
-  $this->get('/contact')->assertOk()->assertSee('kontakt@arkonago.de')->assertSee('Envoyer un message');
-  $this->get('/devenir-client-professionnel')->assertOk()->assertSee('Nom de l’entreprise');
-  $this->get('/informations/partenariats')->assertOk()->assertSee('Proposer un partenariat');
-  $this->get('/informations/a-propos')->assertOk()->assertSee('Qui sommes-nous ?');
+  $this->get(route('contact.form'))->assertOk()->assertSee('kontakt@arkonago.de')->assertSee('Nachricht senden');
+  $this->get(route('contact.professional'))->assertOk()->assertSee('Name der Firma');
+  $this->get(route('legal.show','partnerschaften'))->assertOk()->assertSee('Schlagen Sie eine Partnerschaft vor');
+  $this->get(route('legal.show','ueber-uns'))->assertOk()->assertSee('Wer sind wir?');
  }
  public function test_business_contact_has_its_own_page_and_is_recorded_separately(): void {
-  $this->get(route('contact.business'))->assertOk()->assertSee('Votre question professionnelle')->assertSee('Nom de l’entreprise');
+  $this->get(route('contact.business'))->assertOk()->assertSee('Ihre Geschäftskundenfrage')->assertSee('Name der Firma');
   $data=['type'=>'contact_professionnel','name'=>'Jean Exemple','email'=>'client@example.test','phone'=>'0123456789','company'=>'Exemple GmbH','subject'=>'Question','message'=>'Question concernant notre livraison professionnelle.','privacy'=>'1'];
   $this->post(route('contact.store'),array_merge($data,['company'=>'']))->assertSessionHasErrors('company');
   $this->post(route('contact.store'),$data)->assertRedirect(route('contact.business'));

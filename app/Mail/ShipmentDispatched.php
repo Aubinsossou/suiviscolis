@@ -11,10 +11,10 @@ use Illuminate\Queue\SerializesModels;
 class ShipmentDispatched extends Mailable {
  use Queueable, SerializesModels;
  public function __construct(public Shipment $shipment) {}
- public function envelope(): Envelope { return new Envelope(subject: 'Votre colis ArkonaGo : confirmation et suivi'); }
- public function content(): Content { return new Content(view:'emails.shipment-dispatched', with:['trackingUrl'=>rtrim(config('seo.site_url'),'/').'/?tracking='.rawurlencode($this->shipment->tracking_number).'#carte']); }
+ public function envelope(): Envelope { return new Envelope(subject: 'Ihre ArkonaGo-Sendung: Bestätigung und Sendungsverfolgung'); }
+ public function content(): Content { return new Content(view:'emails.shipment-dispatched', with:['trackingUrl'=>rtrim(config('seo.site_url'),'/').'/?sendungsnummer='.rawurlencode($this->shipment->tracking_number).'#karte']); }
  public function attachments(): array {
   $name=preg_replace('/[^A-Za-z0-9_-]/','', $this->shipment->tracking_number);
-  return [Attachment::fromData(fn()=>Pdf::loadView('emails.shipment-receipt',['shipment'=>$this->shipment])->setPaper('a4')->output(), 'justificatif-'.($name ?: 'colis').'.pdf')->withMime('application/pdf')];
+  return [Attachment::fromData(fn()=>Pdf::loadView('emails.shipment-receipt',['shipment'=>$this->shipment])->setPaper('a4')->output(), 'versandnachweis-'.($name ?: 'colis').'.pdf')->withMime('application/pdf')];
  }
 }

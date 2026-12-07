@@ -1,0 +1,503 @@
+{
+  "mentions-legales": {
+    "title": "Impressum",
+    "intro": "Informationen zum Herausgeber der Website und wie Sie ihn kontaktieren können.",
+    "sections": [
+      [
+        "Diensteanbieter",
+        [
+          "Herausgeber der ArkonaGo-Seite ist die Arkona Schnell - Lieferdienst GmbH, eine Gesellschaft mit beschränkter Haftung nach deutschem Recht (GmbH), deren Hauptsitz sich in der Lindenallee 26, 17213 Malchow, Deutschland befindet.",
+          "Geschäftsführer: Wolfram Kamprad."
+        ]
+      ],
+      [
+        "Registrierung und Identifizierung",
+        [
+          "Handelsregister: Amtsgericht Neubrandenburg, HRB 7521. Europäische Kennung (EUID): DEN1105V.HRB7521. Stammkapital: 250.001 EUR. Status erklärt: aktiv. Früherer Name: A.S.D. Transporte Malchow GmbH."
+        ]
+      ],
+      [
+        "Redaktionelle Verantwortung und Hosting",
+        [
+          "Die auf der Website präsentierten Informationen werden nach Möglichkeit aktualisiert. Dennoch kann es zu Unterbrechungen, Fehlern oder Verzögerungen kommen. Für Informationen zu einer Sendung gelten weiterhin die tatsächlich erhaltenen und von den betroffenen Parteien überprüften Daten."
+        ]
+      ],
+      [
+        "Geistiges Eigentum und Links",
+        [
+          "Die Elemente der Website, insbesondere die Texte, Unterscheidungszeichen und grafischen Elemente, sind gemäß den in der geltenden Gesetzgebung vorgesehenen Bedingungen geschützt. Für ihre Weiterverwendung sind entsprechende Rechte oder Genehmigungen erforderlich, sofern keine gesetzlichen Ausnahmen bestehen.",
+          "Die Website kann Links zu Diensten Dritter enthalten. Diese Dienste werden in eigener Verantwortung betrieben und haben ihre eigenen Bedingungen und Richtlinien."
+        ]
+      ],
+      [
+        "Kontakt und Nutzung von Informationen",
+        [
+          "Bei Fragen zur Seite oder zum Betrieb können Sie das Kontaktformular nutzen oder an kontakt@arkonago.de schreiben. Die Adresse des Hauptsitzes ist oben aufgeführt. Die veröffentlichten Informationen dienen der Darstellung der Funktionalitäten und der Erleichterung der Benutzerabläufe.",
+          "Verweise auf externe Dienste bedeuten nicht, dass alle deren Funktionen in ArkonaGo integriert sind. Die Marken und Namen Dritter bleiben Eigentum ihrer jeweiligen Eigentümer. Die Nutzung dieser Dienste kann ihren eigenen Geschäftsbedingungen unterliegen."
+        ]
+      ]
+    ]
+  },
+  "confidentialite": {
+    "title": "Datenschutzrichtlinie",
+    "intro": "Wie die zur Sendungsverfolgung und -verwaltung verwendeten Daten verarbeitet werden.",
+    "sections": [
+      [
+        "1. Verantwortlicher und Ansprechpartner",
+        [
+          "Verantwortlicher ist die Arkona Schnell - Lieferdienst GmbH, Lindenallee 26, 17213 Malchow, Deutschland.",
+          "Diese Richtlinie gilt für Personen, die die Website besuchen, eine Sendung verfolgen, ein Konto erstellen oder ein Problem melden."
+        ]
+      ],
+      [
+        "2. Verarbeitete Daten und Herkunft",
+        [
+          "Abhängig von Ihrer Nutzung können die Daten Ihren Namen, Ihre E-Mail-Adresse, Kontoinformationen, eine Sendungsverfolgungsnummer, Versand- und Lieferadressen, Versandinformationen, Sendungsverfolgungsschritte, Liefertermine und -schätzungen sowie den Inhalt Ihrer Anfragen oder Beschwerden umfassen. Abhängig von den aktivierten Funktionen können sie auch die Postleitzahl enthalten, die zur Überprüfung von Änderungsanfragen verwendet wird, diese Anfragen, den bei der Lieferung angegebenen Namen und die mit einer Lieferung verbundene Bestätigung per Code.",
+          "Die für Änderungswünsche verwendete Postleitzahl und der Lieferbestätigungscode werden in komprimierter Form gespeichert; In der Lieferbestätigung sind insbesondere das Datum, der Zusteller und der eingetragene Name enthalten. Einige Daten werden von Ihnen bereitgestellt; andere können vom Verlader, dem Dienstleister oder einem Partner-Transportunternehmen stammen. Technische Protokolle und Verbindungsdaten können vom Hoster zum Betrieb und zur Sicherung der Website verarbeitet werden. Die Verarbeitung einer echten GPS-Position soll hier nur beschrieben und nach entsprechender Umsetzung und Information aktiviert werden."
+        ]
+      ],
+      [
+        "3. Zwecke und Rechtsgrundlagen",
+        [
+          "Tracking- und Lieferdaten werden verwendet, um Informationen über eine Sendung zu erfassen und darzustellen, die Beziehung zu betroffenen Personen zu verwalten und Anfragen zu bearbeiten. Je nach Kontext kann die Rechtsgrundlage die Durchführung eines Vertrages oder vorvertraglicher Maßnahmen, die Erfüllung einer rechtlichen Verpflichtung oder ein berechtigtes Interesse an der Abwicklung und Sicherung der Leistung sein.",
+          "Kontoinformationen werden zur Authentifizierung und Kontoverwaltung verwendet. Supportanfragen werden bearbeitet, um auf einen Vorfall zu reagieren und ihn gegebenenfalls zu untersuchen. Wenn für eine bestimmte Funktion eine Einwilligung erforderlich ist, muss diese vor der Aktivierung eingeholt werden und kann für die Zukunft widerrufen werden.",
+          "Für die Zustellung oder die Erstellung eines Accounts kann die Angabe bestimmter Daten erforderlich sein; Ohne sie kann die entsprechende Leistung möglicherweise nicht erbracht werden."
+        ]
+      ],
+      [
+        "4. Empfänger und externe Dienste",
+        [
+          "Die Daten sind für berechtigte Personen der Arkona Schnell - Lieferdienst GmbH zugänglich, die diese benötigen. Sie können, soweit erforderlich, den betroffenen Netzbetreibern, dem Hoster, technischen Dienstleistern, Supportdiensten und Behörden mitgeteilt werden, sofern dies gesetzlich vorgeschrieben ist.",
+          "Die Website verwendet derzeit Leaflet- und OpenStreetMap-Basiskarten zur Kartendarstellung; Der Browser kann Kontakt zu den Servern aufnehmen, die diese Ressourcen bereitstellen, und ihnen technische Daten wie die IP-Adresse übermitteln. Geoapify kann serverseitig verwendet werden, um eine Adresse nachzuschlagen und eine Route zu berechnen; diesem Dienstleister werden dann die gewünschte Adresse bzw. die notwendigen Kontaktdaten mitgeteilt."
+        ]
+      ],
+      [
+        "5. Haltbarkeit und Sicherheit",
+        [
+          "Die Daten werden für einen Zeitraum aufbewahrt, der an die verfolgten Zwecke, gesetzlichen Verpflichtungen und die Bearbeitung von Beschwerden angepasst ist, und anschließend gemäß den geltenden Vorschriften gelöscht oder anonymisiert.",
+          "Zum Schutz der Daten sind geeignete technische und organisatorische Maßnahmen zu ergreifen, insbesondere die Beschränkung des Administratorzugriffs und der Schutz von Konten. Kein System kann absolute Sicherheit garantieren."
+        ]
+      ],
+      [
+        "6. Ihre Rechte",
+        [
+          "Unter den in der DSGVO vorgesehenen Voraussetzungen können Sie Zugriff auf Ihre Daten, deren Berichtigung, Löschung, Einschränkung ihrer Verarbeitung, Übertragbarkeit oder Widerspruch gegen bestimmte Verarbeitungen verlangen. Sie können Ihre Einwilligung jederzeit widerrufen, ohne dass dadurch die auf dieser Grundlage bereits erfolgte Verarbeitung in Frage gestellt wird.",
+          "Möglicherweise ist eine Überprüfung Ihrer Identität erforderlich."
+        ]
+      ],
+      [
+        "7. Kontakt- und Versandanfragen",
+        [
+          "Wenn Sie ein Kontakt- oder Geschäftsformular nutzen, umfassen die eingegebenen Daten Ihren Namen, Ihre Kontaktdaten, den Betreff, Ihre Nachricht und bei einer geschäftlichen Anfrage Ihren Firmennamen. Diese Informationen werden aufgezeichnet, damit das autorisierte Team Ihre Anfrage konsultieren und bearbeiten kann.",
+          "Eine Versandanfrage umfasst die Kontaktdaten des Absenders und des Empfängers, Adressen, Beschreibung, Gewicht, Abmessungen und nützliche Informationen. Diese Elemente werden verwendet, um die Anfrage zu prüfen, den verfügbaren Tarif zu berechnen und, falls ein Paket erstellt wird, dessen Nachverfolgung zu verwalten.",
+          "Anfragen zu Ihren Daten können Sie an kontakt@arkonago.de oder an die Adresse der Zentrale richten. Die Aufbewahrungsfristen und möglichen Empfänger richten sich nach den Zwecken der Verarbeitung und den geltenden Pflichten; Eine Anfrage kann für den für ihre Bearbeitung und mögliche rechtliche Verpflichtungen erforderlichen Zeitraum aufbewahrt werden."
+        ]
+      ],
+      [
+        "8. Liefercode und Nachweis",
+        [
+          "Wenn die Bestätigung per Code verwendet wird, speichert das System einen Hash des Liefercodes, um den vom Zusteller eingegebenen Wert vergleichen zu können. Eine verschlüsselte Kopie des aktiven Codes ermöglicht es einem autorisierten Administrator, ihn bei Bedarf abzurufen. Nach der Validierung werden das Kondensat und die verschlüsselte Kopie gelöscht; ein neuer Code ersetzt auch die bisherigen Werte.",
+          "Auf der Quittung werden die Paketreferenz, das Datum und die Uhrzeit der Bestätigung, der eingegebene Name der Person, die das Paket erhalten hat, das Konto des Zustellers, die Verifizierungsmethode und, falls eingegeben, eine Notiz vermerkt. Diese Informationen werden verwendet, um die Nachverfolgung zu verwalten, den deklarierten Rabatt zu dokumentieren und mögliche Beschwerden zu untersuchen.",
+          "Wenn Nachrichten und Adressen konfiguriert sind, kann der Nachweis per E-Mail an den Empfänger und die Verwaltung gesendet werden. Der Mailserver erhält die für den Versand notwendigen Daten und den Inhalt der Nachricht. Der von der Site erfasste Status gibt insbesondere Auskunft darüber, ob der Server die Sendung akzeptiert hat; Dies allein beweist nicht, dass die Nachricht im Posteingang angekommen ist.",
+          "Der vom Kundenkonto aus einsehbare Nachweis ist im Service einem Konto vorbehalten, dessen verifizierte E-Mail-Adresse mit der des registrierten Empfängers übereinstimmt. Auch autorisierte Administrationsnutzer können es einsehen. Um Ihre Rechte in Bezug auf personenbezogene Daten auszuüben, kontaktieren Sie uns über die in dieser Richtlinie angegebenen Kontaktdaten."
+        ]
+      ]
+    ]
+  },
+  "cookies": {
+    "title": "Cookie-Richtlinie",
+    "intro": "Informationen zu Cookies, lokaler Speicherung und externen Ressourcen.",
+    "sections": [
+      [
+        "1. Was ist ein Cookie?",
+        [
+          "Ein Cookie ist ein kleines Datenelement, das von Ihrem Browser gespeichert wird. Andere Technologien wie lokale Speicherung oder technische Identifikatoren können ähnliche Funktionen erfüllen. Ihre Dauer variiert: Einige Daten verschwinden am Ende der Sitzung, andere bleiben länger erhalten.",
+          "Diese Site nutzt die für die Anwendung erforderlichen Sitzungs- und Schutzmechanismen. Das angemeldete Konto, die Formularsicherheit und die vorübergehende Beibehaltung der Sitzung können von diesen Mechanismen abhängen. Ihre genaue Konfiguration muss für die tatsächlich bereitgestellte Umgebung überprüft werden."
+        ]
+      ],
+      [
+        "2. Notwendige Cookies",
+        [
+          "Ein Teil der Speicherung kann unbedingt erforderlich sein, um den angeforderten Dienst bereitzustellen, insbesondere um eine Sitzung aufrechtzuerhalten, Formulare zu sichern und bestimmte betrügerische Handlungen zu verhindern. Sie sollten nicht mit nicht unbedingt notwendigen Cookies zur Zielgruppenmessung, Werbung oder Personalisierung verwechselt werden.",
+          "Mit den Browsereinstellungen können Sie Cookies löschen oder blockieren. Bestimmte Funktionen, insbesondere die Verbindung, funktionieren dann möglicherweise nicht mehr ordnungsgemäß."
+        ]
+      ],
+      [
+        "3. Zielgruppenmessung, Werbung und Einwilligung",
+        [
+          "Vor dem Hinzufügen eines Audience-Messtools, von Werbung oder eines anderen nicht freigestellten Trackers muss der Betreiber die geltenden Regeln festlegen, die Nutzer informieren und gegebenenfalls deren vorherige Zustimmung einholen. Die Wahl muss genauso leicht widerrufen werden können, wie sie gegeben wurde.",
+          "Diese Seite stellt an sich kein Instrument zur Einholung oder zum Widerruf von Einwilligungen dar."
+        ]
+      ],
+      [
+        "4. Externe Karten und Ressourcen",
+        [
+          "Das Anzeigen einer Karte kann zu Anfragen an Anbieter von Karten und technischen Ressourcen führen, darunter OpenStreetMap und den Anbieter von Broschürendateien. Diese Anfragen unterscheiden sich von einem Cookie, können jedoch technische Daten, einschließlich der IP-Adresse, an die betreffenden Dienste übermitteln.",
+          "Geoapify kann serverseitige Adressen oder Koordinaten empfangen, die zum Finden eines Standorts oder zum Berechnen einer Route benötigt werden. Weitere Einzelheiten finden Sie in der Datenschutzerklärung und den Anbieterinformationen."
+        ]
+      ],
+      [
+        "5. Ihre Navigationsoptionen",
+        [
+          "In den Einstellungen Ihres Browsers können Sie die in Ihrem Browser gespeicherten Daten einsehen und löschen. Durch das Blockieren von Sitzungscookies werden Sie möglicherweise abgemeldet und die Übermittlung von Formularen oder der Zugriff auf Funktionen, die angemeldeten Benutzern vorbehalten sind, verhindert.",
+          "Von externen Diensten geladene Ressourcen können während ihrer Nutzung technische Informationen erhalten. Die Verarbeitung dieser Daten erfolgt getrennt von der Speicherung eines Cookies in Ihrem Browser. Konsultieren Sie auch unsere Datenschutzrichtlinie, um die mit der Funktionalität der Website verbundenen Behandlungen zu verstehen."
+        ]
+      ]
+    ]
+  },
+  "conditions-utilisation": {
+    "title": "Nutzungsbedingungen",
+    "intro": "Regeln für den Zugriff auf die Website, Konto- und Tracking-Informationen.",
+    "sections": [
+      [
+        "1. Objekt und Feld",
+        [
+          "Diese Bedingungen beschreiben die Nutzung der von der Arkona Schnell - Lieferdienst GmbH herausgegebenen Seite ArkonaGo sowie die Tracking-Beratungs-, Kundenkonto- und Reporting-Funktionen. Sie sind bei Bestehen eines Transportvertrages zusammen mit den für die bestellte Leistung spezifischen vorvertraglichen Informationen und Transportbedingungen zu lesen.",
+          "Der bloße Zugriff auf die Sendungsverfolgung stellt für sich genommen noch keinen Abschluss eines Transportvertrages dar. Die Geschäftsbedingungen, Preise, abgedeckten Gebiete und Supportbedingungen müssen vor jeder Bestellung gesondert mitgeteilt werden."
+        ]
+      ],
+      [
+        "2. Zugang, Konto und Sicherheit",
+        [
+          "Die Sendungsverfolgung kann ohne Konto mit einer gültigen Nummer eingesehen werden. Um diese Funktion nutzen zu können, ist die Erstellung eines Kontos optional.",
+          "Der Zugang kann aufgrund von Wartungsarbeiten, technischen Vorfällen oder Sicherheitsgründen unterbrochen werden. Der Nutzer verpflichtet sich, nicht zu versuchen, unbefugt auf Daten zuzugreifen, den Dienst zu stören, Anfragen nicht ordnungsgemäß zu automatisieren oder die Website für illegale Zwecke zu nutzen."
+        ]
+      ],
+      [
+        "3. Zuverlässigkeit von Tracking und Karten",
+        [
+          "Die angezeigten Ereignisse, Zeiten, Entfernungen und Positionen sind Richtwerte und hängen von den verfügbaren Informationen ab. Die voraussichtliche Lieferzeit kann sich aufgrund von Sortierung, Verkehr, arbeitsfreien Tagen, Inspektionen, unvollständiger Adresse oder anderen Umständen ändern.",
+          "Eine berechnete Route entspricht je nach verwendeter Funktion einer geografischen oder Straßenschätzung. Eine anhand einer Schätzung ermittelte Position stellt nicht die tatsächliche GPS-Position des Zustellers dar. Informationen von Drittanbietern unterliegen weiterhin ihrer Verfügbarkeit und ihren eigenen Systemen."
+        ]
+      ],
+      [
+        "4. Ansprüche und Haftung",
+        [
+          "Die jeweils geltenden Bearbeitungsfristen und -zeiten sind in den Transportbedingungen anzugeben und dem Kunden mitzuteilen.",
+          "Keine Bestimmung dieser Bedingungen entzieht einem Verbraucher die zwingenden Rechte, die ihm das geltende Recht zuerkennt. Eventuelle Haftungs- und Schadensersatzgrenzen müssen in den jeweiligen Transportbedingungen festgelegt und vor der Nutzung validiert werden."
+        ]
+      ],
+      [
+        "5. Aktualisierung und anwendbares Recht",
+        [
+          "Die Bedingungen können sich ändern, um Änderungen des Dienstes oder gesetzlicher Anforderungen Rechnung zu tragen. Die jeweils gültige Fassung und die Art der Information der Nutzer sind vom Betreiber festzulegen.",
+          "Die zwingenden Verbraucherschutzvorschriften bleiben weiterhin anwendbar."
+        ]
+      ],
+      [
+        "6. Versandanfragen und Formulare",
+        [
+          "Der Benutzer muss genaue Informationen bereitstellen und diese aktualisieren, wenn ein Fehler festgestellt wird. Die angezeigte Berechnung hängt von den bereitgestellten Informationen und dem verfügbaren Raster ab. Ein eingereichter Antrag unterliegt der Prüfung; Sie bestätigt an sich nicht die Zahlung, die Annahme des Transports oder die physische Zustellung des Pakets.",
+          "Kontakt- und Meldeformulare dienen für dienstleistungsbezogene Anfragen. Es ist angemessen, den relevanten Sachverhalt ohne die Übermittlung von Passwörtern oder Bankdaten zu schildern. Das Team kann um Klarstellung bitten, bevor es reagiert oder die Situation untersucht."
+        ]
+      ],
+      [
+        "7. Lieferbestätigung und Nachweis",
+        [
+          "Wenn ein Bestätigungscode erforderlich ist, behält der Empfänger diesen und teilt ihn dem Zusteller bei der Lieferung mit. Der Zusteller gibt den Code und den Namen des Empfängers des Pakets ein. Die Validierung zeichnet das Zustellungsereignis auf und macht den Code unbrauchbar; Eine erneute Erstellung macht den vorherigen Code ungültig.",
+          "Die Quittung spiegelt die im System gespeicherten Informationen wider. Die Codevalidierung allein stellt weder die Identität der Person noch das Vorhandensein einer Signatur noch den Inhalt des Pakets fest. Eventuelle Streitigkeiten werden entsprechend den Umständen und geltenden Bedingungen geprüft, ohne dass zwingende Rechte des Kunden ausgeschlossen werden.",
+          "Die Zusendung einer Benachrichtigung bzw. eines Nachweises setzt insbesondere das Vorhandensein einer gültigen E-Mail-Adresse und die Funktionsfähigkeit des Nachrichtensystems voraus. Die Zustellungsbestätigung und die Zustellung einer E-Mail sind zwei separate Ereignisse. Bei Schwierigkeiten wenden Sie sich bitte an unser Team."
+        ]
+      ]
+    ]
+  },
+  "livraison-reclamations": {
+    "title": "Lieferung und Reklamationen",
+    "intro": "Informationen über die Phasen einer Sendung, Fristen und was im Problemfall zu tun ist.",
+    "sections": [
+      [
+        "1. Vorbereitung und Übernahme",
+        [
+          "Nach der Registrierung eines Pakets zeigt der Status den im System eingegebenen Schritt an. Die Registrierung oder Erstellung einer Nummer allein beweist nicht, dass das Paket physisch an einen Spediteur geliefert wurde. Die Bestätigung der Übernahme richtet sich nach dem tatsächlich erfassten Ereignis durch den zuständigen Betreiber.",
+          "Um eine Sendung vorzubereiten, muss der Absender genaue Kontaktdaten, eine vollständige Adresse und eine geeignete Verpackung angeben."
+        ]
+      ],
+      [
+        "2. Geschätzte Fristen und Überwachung",
+        [
+          "Ab dem Abholdatum kann ein Kostenvoranschlag in Werktagen vorgelegt werden. Die aktuelle Konfiguration der Site zählt die Tage von Montag bis Freitag; Feiertage sind in der Berechnung noch nicht berücksichtigt. Das angezeigte Datum stellt daher eine Schätzung und keine automatische Lieferzusage dar.",
+          "Beim Start der Tour im System kann eine verbleibende Zeit angezeigt werden. Die auf der Karte angezeigte berechnete Position stellt keinen Live-GPS-Standort dar und bestätigt nicht die tatsächliche Position des Zustellers. Die Zeiten können sich ändern, sobald neue Informationen verfügbar sind."
+        ]
+      ],
+      [
+        "3. Abwesenheit, Verspätung oder nicht erhaltenes Paket",
+        [
+          "Wenn das voraussichtliche Datum überschritten ist, überprüfen Sie die Sendungsverfolgungsnummer, die Adresse, etwaige Lieferbenachrichtigungen und die vom Absender oder Spediteur bereitgestellten Informationen. Wenn das Paket nicht gefunden werden kann, verwenden Sie auf der Tracking-Seite „Nicht erhaltenes Paket melden“ mit einer E-Mail-Adresse und einer Beschreibung des Problems.",
+          "Um die Bearbeitung zu erleichtern, teilen Sie uns die Sendungsverfolgungsnummer, das voraussichtliche Datum und nützliche Informationen mit. Übermitteln Sie keine Passwörter oder Finanzdaten über das Meldeformular."
+        ]
+      ],
+      [
+        "4. Beschädigtes Paket, Untersuchung und Entschädigung",
+        [
+          "Bewahren Sie bei Beschädigungen oder fehlendem Inhalt die Verpackung und den Inhalt nach Möglichkeit auf, machen Sie Fotos und kontaktieren Sie den Absender oder den angegebenen Ansprechpartner, bevor Sie die zur Untersuchung nützlichen Gegenstände entsorgen. Die geltenden Bedingungen können zusätzliche Informationen oder unterstützende Dokumente enthalten.",
+          "Die zur Einleitung einer Untersuchung befugte Person, die Anspruchsfristen, die Obergrenzen und eine mögliche Entschädigung hängen vom Vertrag, dem Beförderer und den geltenden zwingenden Vorschriften ab. Diese Seite verspricht keine automatische Entschädigung."
+        ]
+      ],
+      [
+        "5. Rückgabe und Stornierung",
+        [
+          "Um ein bei einem Händler bestelltes Produkt zurückzugeben, wenden Sie sich zunächst an diesen Händler und befolgen Sie dessen Verfahren. Die alleinige Verfolgung eines Pakets ändert nichts an den Rechten, die ein Verbraucher gegenüber dem Verkäufer hat.",
+          "Die Bedingungen für die Stornierung oder den Rücktritt einer Beförderungsleistung richten sich nach dem Vertrag und den geltenden Regeln, einschließlich etwaiger Ausnahmen."
+        ]
+      ],
+      [
+        "6. Bereiten Sie Ihr Paket richtig vor",
+        [
+          "Überprüfen Sie vor dem Absenden einer Anfrage den vollständigen Namen und die Kontaktinformationen des Absenders und Empfängers, einschließlich Straße, Hausnummer, Postleitzahl und Stadt. Eine gültige Telefonnummer und E-Mail-Adresse ermöglichen die Kontaktaufnahme, falls weitere Fragen erforderlich sind. Adressfehler können die Zustellung verhindern oder die Bearbeitung verzögern.",
+          "Wählen Sie eine Verpackung, die stabil genug für Gewicht und Inhalt ist. Sichern Sie die Gegenstände, um ihre Bewegung einzuschränken, und verschließen Sie die Verpackung sorgfältig. Entfernen oder überkleben Sie alte Etiketten und stellen Sie sicher, dass die Routeninformationen lesbar bleiben. Passen Sie bei einem zerbrechlichen Gegenstand den Schutz an seine Beschaffenheit an und prüfen Sie vor dem Versand die geltenden Bedingungen.",
+          "Geben Sie bei der Anfrage das tatsächliche Gewicht und die tatsächlichen Abmessungen an. Aus den eingegebenen Daten wird ein angezeigter Preis berechnet; Etwaige Unterschiede erfordern möglicherweise eine Neubewertung. Die Registrierung der Anfrage stellt keine Zahlung oder Bestätigung der physischen Übernahme dar."
+        ]
+      ],
+      [
+        "7. Verstehen Sie die weiteren Schritte",
+        [
+          "Der Trace zeigt die für die übermittelte Nummer erfassten Ereignisse. „In Vorbereitung“ bedeutet, dass die Paketinformationen erfasst wurden; Die Übernahme muss durch einen entsprechenden Status bestätigt werden. Nachfolgende Schritte können Weiterleitung, Zustellung, Versuch oder Zustellung anzeigen.",
+          "Die Informationen können je nach Betrieb und verfügbaren Daten zu unterschiedlichen Zeiten aktualisiert werden. Das Ausbleiben eines neuen Schritts über einen bestimmten Zeitraum bedeutet nicht zwangsläufig, dass das Paket verloren geht. Überprüfen Sie das zuletzt angezeigte Datum und die zugehörigen Meldungen und kontaktieren Sie uns dann, wenn die Situation einer Untersuchung bedarf.",
+          "Bewahren Sie Ihre Sendungsverfolgungsnummer auf und geben Sie sie nur an die an der Sendung beteiligten Personen weiter. Um eine Änderung auf der Tracking-Seite anzufordern, wird zur Überprüfung der Anfrage die Ziel-Postleitzahl abgefragt. Eine registrierte Anfrage unterliegt weiterhin der Prüfung und garantiert nicht, dass eine Änderung möglich ist."
+        ]
+      ],
+      [
+        "8. Was soll ich tun, wenn es zu einer Verzögerung kommt oder die Lieferung als abgeschlossen gilt?",
+        [
+          "Vergleichen Sie das im letzten Schritt der Überwachung angekündigte Datum. Überprüfen Sie Ihre Mitteilungen, die Adresse des Absenders und etwaige Zustellbenachrichtigungen. Wenn ein Abgabeort oder eine Person angegeben ist, die das Paket erhalten hat, überprüfen Sie diese Angaben, bevor Sie das Problem melden.",
+          "Wenn Sie Ihr Paket immer noch nicht finden können, öffnen Sie die Sendungsverfolgungsseite und verwenden Sie das Meldeformular. Beschreiben Sie die Situation genau: Tracking-Nummer, voraussichtliches Datum, letzter bekannter Schritt und bereits durchgeführte Kontrollen. Sie können sich auch an den Versender wenden, der oft über die notwendigen Informationen verfügt, um die Vorgänge im Zusammenhang mit dem Transportvertrag durchzuführen.",
+          "Um bei einem professionellen Verkäufer zu kaufen, wenden Sie sich ebenfalls an diesen Verkäufer. Die Ihnen gegenüber ihm zustehenden Rechte unterliegen weiterhin den geltenden Vorschriften und werden nicht durch eine Überwachung oder Kontaktaufnahme mit dem Transporteur ersetzt."
+        ]
+      ],
+      [
+        "9. Erstellen und verfolgen Sie einen Anspruch",
+        [
+          "Eine klare Beschwerde hilft dem Team, das Problem zu verstehen. Geben Sie die Tracking-Referenz, Ihre Kontaktdaten sowie das Datum und die Art des Vorfalls an. Beschreiben Sie bei einem beschädigten oder unvollständigen Paket den Schaden und bewahren Sie, wenn möglich, das Paket, seinen Schutz und seinen Inhalt auf. Auf Anfrage können Fotos der Außenverpackung, des Etiketts und der Artikel hilfreich sein.",
+          "Geben Sie in einer Beschwerde niemals Ihr Passwort, Ihren Lieferbestätigungscode oder Ihre Zahlungsdaten an. Übermitteln Sie nur die Informationen, die für die Prüfung erforderlich sind. Je nach Situation können Wertnachweise oder andere Dokumente vom zuständigen Ansprechpartner angefordert werden.",
+          "Das Team prüft die verfügbaren Informationen und kann um Klarstellung bitten oder die Anfrage an die entsprechende Partei weiterleiten. Eine Untersuchung, Rückerstattung oder Entschädigung hängt von den Fakten, Vertragsbedingungen und geltenden Vorschriften ab; Das Absenden des Formulars stellt keine automatische Haftungsübernahme dar."
+        ]
+      ],
+      [
+        "10. Rückgabe, Widerruf und Support",
+        [
+          "Um einen Kauf zurückzusenden, konsultieren Sie zunächst die Anweisungen des Verkäufers: Dieser kann das Verfahren, die erforderlichen Dokumente, die Rücksendeadresse und die geltenden Bedingungen festlegen. Bewahren Sie den Nachweis Ihrer Aktion und, falls Ihnen dieser ausgehändigt wird, den Nachweis der Abgabe auf. Abhängig von den vereinbarten Vereinbarungen kann eine gesonderte Versandanfrage erforderlich sein.",
+          "Wenn Sie eine Anfrage vor der Abholung stornieren oder ändern möchten, kontaktieren Sie uns so schnell wie möglich unter Angabe der Referenznummer. Die Möglichkeiten hängen vom Stand des Fortschritts und dem geltenden Vertrag ab. Für eine allgemeine Frage nutzen Sie die Kontaktseite oder schreiben Sie an kontakt@arkonago.de."
+        ]
+      ],
+      [
+        "11. Sichere Lieferbestätigung",
+        [
+          "Um eine Lieferung zu bestätigen, kann das ArkonaGo-Team einen sechsstelligen Bestätigungscode für das betreffende Paket generieren. Der Code wird vom Team auf sichere Weise an den Empfänger übermittelt. Wenn Sie es nicht erhalten haben oder es verloren haben, wenden Sie sich mit Ihrer Sendungsverfolgungsnummer an unser Team.",
+          "Teilen Sie diesen Code zum Zeitpunkt der Lieferung dem für Ihr Paket zuständigen Zusteller mit. Der Benutzer gibt es in seinem Bereich mit dem Namen ein, der für die Person angegeben ist, die das Paket erhält. Wenn der Code akzeptiert wird, erfasst das System die Lieferung und erstellt eine Quittung. Sie sollten den Code nicht an Personen weitergeben, die nicht am Rabatt teilnehmen.",
+          "Der Code kann nur einmal verwendet werden: Nach der Bestätigung ist die Validierung einer weiteren Lieferung nicht mehr möglich. Wenn das Team einen neuen Code für dasselbe Paket generiert, wird der vorherige ungültig. Wiederholte Fehlversuche können vorübergehend blockiert werden, um missbräuchliche Versuche einzuschränken.",
+          "Zum Nachweis gehören insbesondere die Referenzadresse, der Bestimmungsort, das erfasste Datum und die Uhrzeit sowie der bei der Zustellung mitgeteilte Name. Bei der Konfiguration von Adressen und Nachrichten wird dem Empfänger und der Verwaltung eine E-Mail mit einer PDF-Bestätigung bereitgestellt. Das Team kann die Quittung auch in der Verwaltung einsehen und ausdrucken.",
+          "Der Code bestätigt, dass er dem Zusteller mitgeteilt und vom System akzeptiert wurde. Sie stellen an sich weder eine Überprüfung der Identität der Person dar, die das Paket erhalten hat, noch eine Unterschrift. Wenn eine Lieferung als abgeschlossen markiert ist, Sie Ihr Paket aber nicht finden können, überprüfen Sie die Tracking-Informationen und kontaktieren Sie uns oder verwenden Sie den Bericht auf der Tracking-Seite."
+        ]
+      ]
+    ]
+  },
+  "a-propos": {
+    "title": "Unser Unternehmen",
+    "intro": "ArkonaGo: ein aufmerksamer und zugänglicher Ansatz für den Versand und die Sendungsverfolgung von Paketen.",
+    "sections": [
+      [
+        "Wer sind wir?",
+        [
+          "ArkonaGo ist die Marke für Liefer- und Sendungsverfolgungsdienste der Arkona Schnell - Lieferdienst GmbH, einem deutschen Unternehmen mit Hauptsitz in der Lindenallee 26, 17213 Malchow. Unsere Plattform bündelt nützliche Informationen für Personen, die ein Paket versenden, darauf warten oder es verfolgen.",
+          "Unser Ziel ist es, jeden Schritt verständlicher zu machen: eine Anfrage vorbereiten, eine Tracking-Referenz finden und die verfügbaren Informationen an einem Ort einsehen. Wir möchten Privatpersonen und Unternehmen einen Ansprechpartner bieten, der auf ihre Bedürfnisse eingeht."
+        ]
+      ],
+      [
+        "Unser Ansatz",
+        [
+          "Eine Lieferung beginnt, bevor das Paket abgeht. Koordinaten, Maße und Zielangaben helfen bei der Vorbereitung der Anfrage. Wenn das Paket registriert ist, hilft die Sendungsverfolgung dabei, seine Etappen zu finden und die verfügbaren Informationen abzurufen.",
+          "Wir legen großen Wert auf Klarheit: Die Bedingungen jeder Leistung, die Fristen und die geltenden Preise müssen vor dem Hintergrund der Anfrage überprüft werden. Unser Team kann spezifische Bedürfnisse untersuchen und Fragen beantworten, die einer Diskussion bedürfen."
+        ]
+      ],
+      [
+        "Betreuung von Privatpersonen und Unternehmen",
+        [
+          "Einzelpersonen können von ihrem Konto aus eine Versandanfrage erstellen, ein Paket verfolgen und ein Lieferproblem melden. Unternehmen können uns ihre Mengen, die Ziele, die sie bedienen möchten, und ihre logistischen Bedürfnisse vorstellen, um ein kommerzielles Gespräch anzustoßen.",
+          "Wir wollen dauerhafte Beziehungen zu unseren Kunden und Partnern aufbauen, die von Nähe, Zuverlässigkeit und Respekt für vereinbarte Verpflichtungen geprägt sind."
+        ]
+      ],
+      [
+        "Unser Unternehmen",
+        [
+          "Die Arkona Schnell - Lieferdienst GmbH ist im Handelsregister unter der Nummer HRB 7521 beim Amtsgericht Neubrandenburg eingetragen. Seine europäische Kennung ist DEN1105V.HRB7521. Der Hauptsitz befindet sich in Malchow, Deutschland.",
+          "Bei Fragen zu unseren Dienstleistungen, unserem Unternehmen oder einem Kooperationsvorschlag nutzen Sie unsere Kontaktseite."
+        ]
+      ]
+    ]
+  },
+  "professionnels": {
+    "title": "Lösungen für Profis",
+    "intro": "Präsentieren Sie Ihre Versandanforderungen und kommunizieren Sie mit ArkonaGo.",
+    "sections": [
+      [
+        "Eine an Ihre Tätigkeit angepasste Lösung",
+        [
+          "Online-Shop, Händler oder anderes Unternehmen: Jede Aktivität hat ihre eigenen Einschränkungen. Teilen Sie uns mit, wohin Sie versenden, welche Arten von Paketen Sie vorbereiten und wie oft Sie diese versenden möchten.",
+          "Diese Informationen ermöglichen es uns, Ihre Bedürfnisse und die Bedingungen einer möglichen Zusammenarbeit zu untersuchen. Die Leistungen, bedienten Gebiete, Fristen und Geschäftsbedingungen werden im Einzelfall festgelegt."
+        ]
+      ],
+      [
+        "Bereiten Sie Ihre Sendungen vor",
+        [
+          "Erfassen Sie die Kontaktdaten des Absenders und des Empfängers sowie das Gewicht und die Abmessungen des Pakets. Sie können online eine Versandanfrage erstellen und deren Status in Ihrem Konto einsehen.",
+          "Bei regelmäßigen oder besonderen Anforderungen kann unser Team Ihre berufliche Anfrage prüfen und Ihre Organisation mit Ihnen besprechen."
+        ]
+      ],
+      [
+        "Überwachung und Support",
+        [
+          "Mithilfe der Sendungsverfolgung können Sie die verfügbaren Informationen anhand einer Paketnummer ermitteln. Kunden können auch Schwierigkeiten im Zusammenhang mit einer Lieferung melden.",
+          "Um Ihre Bedürfnisse zu besprechen, nutzen Sie das Formular „Professioneller Kunde werden“ oder kontaktieren Sie uns direkt."
+        ]
+      ],
+      [
+        "Verstehen Sie Ihre Organisation",
+        [
+          "Ein Unternehmen, das gelegentlich versendet, hat nicht die gleichen Anforderungen wie ein Online-Shop, der täglich Pakete vorbereitet. Beschreiben Sie zunächst Ihre Branche, Ihren Vorbereitungsort und die Häufigkeit Ihrer Sendungen. Geben Sie typische Ziele und Zeiträume an, in denen Ihr Volumen zunimmt, beispielsweise während Sonderverkäufen oder Feiertagen.",
+          "Geben Sie Paketeigenschaften an: gängige Gewichte und Abmessungen, Warenarten, Verpackungsanforderungen und Handhabungsbeschränkungen. Diese Elemente ermöglichen es, die zu untersuchenden Fragen zu identifizieren, bevor die Bedingungen einer Zusammenarbeit festgelegt werden."
+        ]
+      ],
+      [
+        "Antrag, professioneller Kunde zu werden",
+        [
+          "Mit dem professionellen Formular können Sie den Namen Ihres Unternehmens, die Kontaktdaten Ihres Ansprechpartners und eine Beschreibung Ihrer Bedürfnisse mitteilen. Präsentieren Sie Ihr geschätztes Volumen, Ihre Hauptziele und Ihre Tracking-Erwartungen. Unser Team wird dann über die notwendigen Elemente verfügen, um Sie erneut zu kontaktieren.",
+          "Mit dem Absenden des Formulars nehmen Sie Kontakt auf. Es entsteht nicht automatisch ein Vertrag oder ein bestimmtes professionelles Konto. Im Falle der Angebotserstellung werden die anwendbaren Leistungen, Preise, Verantwortlichkeiten und Betriebsbedingungen in den zwischen den Parteien vereinbarten Unterlagen festgelegt."
+        ]
+      ],
+      [
+        "Erstellen und organisieren Sie Ihre Anfragen",
+        [
+          "Von einem verbundenen Kundenkonto aus können Sie eine Versandanfrage mit den vollständigen Kontaktdaten beider Parteien sowie dem Inhalt, dem Gewicht und den Abmessungen des Pakets ausfüllen. Eine Zusammenfassung ermöglicht es Ihnen, die Informationen und den verfügbaren Preis zu überprüfen, bevor Sie Ihre Anfrage absenden.",
+          "Die Anfrage erscheint in Ihrem Konto und kann vom Team überprüft werden. Die Erstellung der Anfrage, die mögliche Zahlung, die Erstellung der Sendungsverfolgungsnummer und die physische Abholung sind verschiedene Phasen. Überprüfen Sie den Status Ihrer Anfrage und die vom Team übermittelten Informationen, bevor Sie das Paket als unterstützt betrachten.",
+          "Die angezeigten Preise hängen von den konfigurierten Regeln und den eingegebenen Merkmalen ab. Die spezifischen Konditionen eines professionellen Angebots, sofern angeboten, müssen gesondert vereinbart werden; Das Kontaktformular garantiert keine ausgehandelten Preise oder Zusatzleistungen."
+        ]
+      ],
+      [
+        "Verfolgung und Kommunikation mit Ihren Empfängern",
+        [
+          "Sobald eine Sendungsverfolgungsnummer zugewiesen wurde, bewahren Sie diese zusammen mit Ihrer Bestellnummer auf, damit Sie die Datei finden können. Senden Sie es über einen geeigneten Kanal an den Empfänger, damit dieser die verfügbaren Schritte einsehen kann. Überprüfen Sie vor dem Versand die korrekte Adresse und Kontaktdaten.",
+          "Überwachungsinformationen und Schätzungen hängen von den verfügbaren Daten ab und können sich ändern. Bei Verzögerungen oder Schwierigkeiten holen Sie die Referenz, den letzten bekannten Schritt und nützliche Informationen ein. Über das professionelle Kontaktformular können Sie eine Frage stellen. Die Tracking-Seite bietet auch einen Bericht, wenn ein Paket nicht angekommen ist."
+        ]
+      ],
+      [
+        "Feedback, besondere Situationen und Zusammenarbeit",
+        [
+          "Wenn Ihr Unternehmen Rücksendungen plant, teilen Sie uns das erwartete Volumen, den Bestimmungsort und die Anweisungen mit, die Sie Ihren Kunden geben. Rückgabevereinbarungen und alle damit verbundenen Dienstleistungen müssen vor der Nutzung überprüft und vereinbart werden; Sie werden nicht automatisch in eine Versandanfrage einbezogen.",
+          "Teilen Sie bei zerbrechlichen, sperrigen Paketen oder solchen, die besonderen Beschränkungen unterliegen, vor dem Versand die genauen Eigenschaften mit. Eine Anfrage kann eine zusätzliche Prüfung erfordern und setzt nicht voraus, dass der Inhalt oder das Format akzeptiert wird.",
+          "Sie können uns auch bezüglich einer Partnerschaft, einer logistischen Organisation oder kommerziellen Fragen kontaktieren. Geben Sie Ihr Unternehmen und den Betreff Ihrer Anfrage an, um die Orientierung zu erleichtern."
+        ]
+      ]
+    ]
+  },
+  "partenariats": {
+    "title": "Partnerschaften",
+    "intro": "Lassen Sie uns Kooperationen aufbauen, die auf die Lieferanforderungen unserer Kunden zugeschnitten sind.",
+    "sections": [
+      [
+        "Arbeiten Sie mit ArkonaGo zusammen",
+        [
+          "Die Qualität einer Lieferroute hängt von der Koordination zwischen den Menschen und Unternehmen ab, die daran beteiligt sind. ArkonaGo möchte mit Unternehmen zusammenarbeiten, deren Dienste die Bedürfnisse seiner Kunden ergänzen können.",
+          "Transportunternehmen, Logistikunternehmen, Händler oder Dienstleister: Erzählen Sie uns von Ihrer Tätigkeit, Ihrem Tätigkeitsbereich und der Art der Zusammenarbeit, die Sie sich vorstellen."
+        ]
+      ],
+      [
+        "Konkreter Austausch",
+        [
+          "Um einen Vorschlag prüfen zu können, müssen wir Ihre Organisation, Ihre Dienstleistungen, die von Ihnen abgedeckten Bereiche und die Volumina, die Sie bewältigen können, verstehen. Sie können uns auch die spezifischen Einschränkungen Ihrer Tätigkeit mitteilen.",
+          "Unser Team prüft die übermittelten Informationen und kann mit Ihnen Kontakt aufnehmen, um Ihren Vorschlag weiter zu besprechen. Die Konditionen einer möglichen Zusammenarbeit, insbesondere Verantwortlichkeiten und Geschäftsbedingungen, werden vor jeder Zusage besprochen."
+        ]
+      ],
+      [
+        "Schlagen Sie eine Partnerschaft vor",
+        [
+          "Nutzen Sie unser Kontaktformular mit dem Betreff „Partnerschaft“. Beschreiben Sie Ihr Unternehmen, Ihr Angebot und die Kontaktdaten, unter denen wir Sie erreichen können.",
+          "Sie können auch an kontakt@arkonago.de schreiben."
+        ]
+      ]
+    ]
+  },
+  "securite": {
+    "title": "Sicherheitstipps",
+    "intro": "Best Practices zum Schutz Ihres Kontos und zur Erkennung verdächtiger Kommunikation.",
+    "sections": [
+      [
+        "Schützen Sie Ihr Konto",
+        [
+          "Verwenden Sie ein einzigartiges und vertrauliches Passwort. Geben Sie niemals Ihr Passwort, Ihren Login-Code oder Ihre Bankdaten als Reaktion auf eine unerwartete Nachricht weiter."
+        ]
+      ],
+      [
+        "Verdächtige Nachrichten und Links",
+        [
+          "Überprüfen Sie die Absenderadresse und die Site-Domain, bevor Sie Informationen eingeben. Seien Sie vorsichtig bei Nachrichten, die Sie zur Zahlung drängen oder nach vertraulichen Informationen fragen. Um ein Paket zu verfolgen, rufen Sie die Website auf, indem Sie selbst die übliche Adresse eingeben."
+        ]
+      ],
+      [
+        "Betrugsversuche erkennen und melden",
+        [
+          "Eine betrügerische Nachricht kann eine Zustellungsbenachrichtigung imitieren, unerwartete Belastungen ankündigen oder Sie zu schnellem Handeln ermutigen. Überprüfen Sie die Paketreferenz auf der Website, auf die Sie selbst zugreifen, und geben Sie keine sensiblen Daten ein, nachdem Sie einem fragwürdigen Link gefolgt sind.",
+          "Wenn Sie glauben, Ihr Passwort verraten zu haben, ändern Sie es umgehend. Wenn Sie Bankdaten angegeben haben, wenden Sie sich an Ihr Bankinstitut. Sie können unserem Team eine verdächtige Kommunikation unter Beschreibung des Sachverhalts melden, ohne Ihre Geheimcodes weiterzugeben."
+        ]
+      ],
+      [
+        "Rabattcode: gute Reflexe",
+        [
+          "Der Liefercode wird nur zur Bestätigung der Zustellung des betreffenden Pakets verwendet. Bewahren Sie es vertraulich auf, bis der Zusteller eintrifft. Senden Sie es nicht als Antwort auf eine E-Mail oder Textnachricht und geben Sie es nicht auf einer Seite ein, die über einen unerwarteten Link geöffnet wird. Überprüfen Sie selbst das Tracking auf der Website und wenden Sie sich im Zweifelsfall an ArkonaGo.",
+          "Unser Team wird Sie niemals per E-Mail, SMS oder Telefon nach Ihrem Passwort, Ihren Anmeldecodes oder Ihren vollständigen Bankdaten fragen. Senden Sie sie nicht, um ein Paket zu erhalten oder eine Quittung zu öffnen. Eine dringende Zahlungsaufforderung oder eine alarmierende Nachricht können betrügerisch sein: Überprüfen Sie die Anfrage über einen Ihnen bekannten Kanal, bevor Sie Maßnahmen ergreifen.",
+          "Wenn Sie der Meinung sind, dass Sie Ihren Liefercode vor der Lieferung der falschen Person mitgeteilt haben, wenden Sie sich schnell an unser Team: Möglicherweise wird ein neuer Code generiert, der den alten unbrauchbar macht. Wenn Sie ein Passwort oder Bankdaten angegeben haben, ändern Sie Ihr Passwort und wenden Sie sich gegebenenfalls an Ihre Bank."
+        ]
+      ]
+    ]
+  },
+  "accessibilite": {
+    "title": "Zugänglichkeit",
+    "intro": "Informationen und Kontakt bezüglich des Zugriffs auf die Funktionalitäten der Website.",
+    "sections": [
+      [
+        "Unser Ansatz",
+        [
+          "ArkonaGo möchte möglichst vielen Menschen den Zugriff auf Tracking-Informationen ermöglichen. Der Grad der Konformität dieser Website wurde noch nicht durch eine Zugänglichkeitsprüfung festgestellt; Hier wird keine Zertifizierung oder vollständige Konformität behauptet."
+        ]
+      ],
+      [
+        "Melden Sie uns ein Problem",
+        [
+          "Beschreiben Sie die betreffende Seite und, wenn möglich, den verwendeten Browser oder die unterstützende Technologie, damit das Team Ihre Anfrage prüfen kann."
+        ]
+      ],
+      [
+        "Nutzung und Support",
+        [
+          "Sie können Text mit Ihren Browser-Steuerelementen vergrößern und mit der Tastatur navigieren, wenn Ihr Gerät dies zulässt. Wenn die auf einer Karte angezeigten Informationen schwer abzurufen sind, geben Sie in Ihrer Nachricht die Seite und den aufgetretenen Schwierigkeitsgrad an.",
+          "Um uns bei der Untersuchung des Problems zu helfen, geben Sie bitte das verwendete Gerät, den Browser und gegebenenfalls die unterstützende Technologie an. Übermitteln Sie nur die notwendigen Daten; Bei einer Frage zu einem Paket kann die Referenz beim Auffinden der Datei hilfreich sein."
+        ]
+      ]
+    ]
+  },
+  "resiliation": {
+    "title": "Kündigung und Stornierung",
+    "intro": "So beantragen Sie die Schließung eines Kontos oder erhalten Informationen zu einem Vertrag.",
+    "sections": [
+      [
+        "Schließung des Kundenkontos",
+        [
+          "Möglicherweise ist eine Überprüfung Ihrer Identität erforderlich. Durch die Schließung des Kontos werden nicht automatisch Informationen gelöscht, die das Unternehmen aufgrund rechtlicher Verpflichtungen oder Ansprüche aufbewahren muss."
+        ]
+      ],
+      [
+        "Transportverträge und Dienstleistungen",
+        [
+          "Die Möglichkeiten und Wirkungen des Antrags richten sich nach den Vertragsbedingungen und den jeweils geltenden zwingenden Rechten.",
+          "Wenn das Gesetz ein Online-Kündigungssystem vorschreibt, muss dieses separat eingerichtet werden: Diese Informationsseite stellt keinen Kündigungsbutton dar."
+        ]
+      ],
+      [
+        "Senden Sie Ihre Anfrage",
+        [
+          "Um die Schließung Ihres Kontos zu beantragen oder eine Frage zu einer Dienstleistung zu stellen, kontaktieren Sie uns und geben Sie die erforderlichen Referenzen an, um Ihre Datei zu finden. Geben Sie Ihr Passwort nicht weiter. Vor jeder Aktion bezüglich des Kontos kann eine Überprüfung Ihrer Identität verlangt werden.",
+          "Wenn es sich bei der Anfrage um eine Sendung handelt, geben Sie an, ob das Paket bereits zugestellt wurde, und bewahren Sie die Austauschinformationen zu Ihrer Anfrage auf. Die möglichen Folgen werden hinsichtlich der Leistung, ihres Zustands und der geltenden Regeln geprüft."
+        ]
+      ]
+    ]
+  }
+}

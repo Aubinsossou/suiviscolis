@@ -59,7 +59,7 @@ class DeliveryOperationsTest extends TestCase {
  public function test_delivery_proof_is_restricted_to_verified_matching_customer(): void {
   $driver=User::factory()->create(['role'=>'driver','is_admin'=>false]);$customer=User::factory()->create(['role'=>'customer','is_admin'=>false,'email'=>'client@example.test']);$other=User::factory()->create(['role'=>'customer','is_admin'=>false]);$s=$this->shipment(['driver_id'=>$driver->id,'recipient_email'=>$customer->email]);
   \App\Models\DeliveryProof::create(['shipment_id'=>$s->id,'driver_id'=>$driver->id,'recipient_name'=>'Destinataire','verification_method'=>'code','delivered_at'=>now()]);
-  $this->get(route('tracking.proof',$s->tracking_number))->assertForbidden();$this->actingAs($other)->get(route('tracking.proof',$s->tracking_number))->assertForbidden();$this->actingAs($customer)->get(route('tracking.proof',$s->tracking_number))->assertOk()->assertSee('Code de confirmation validé');
+  $this->get(route('tracking.proof',$s->tracking_number))->assertForbidden();$this->actingAs($other)->get(route('tracking.proof',$s->tracking_number))->assertForbidden();$this->actingAs($customer)->get(route('tracking.proof',$s->tracking_number))->assertOk()->assertSee('Bestätigungscode geprüft');
  }
  public function test_starting_a_tour_only_sends_email_when_checkbox_is_selected(): void {
   Mail::fake();config(['mail.default'=>'smtp']);$admin=User::factory()->create(['is_admin'=>true]);$draft=['draft_route_geometry'=>[[52.58,13.58],[52.6,13.6]],'draft_route_seconds'=>600,'draft_destination_latitude'=>52.6,'draft_destination_longitude'=>13.6];
@@ -77,7 +77,7 @@ class DeliveryOperationsTest extends TestCase {
   $this->assertDatabaseMissing('delivery_proofs',['shipment_id'=>$s->id]);
  }
  public function test_dispatch_document_requires_admin_login(): void {
-  $s=$this->shipment();$this->get(route('admin.shipments.document',$s))->assertRedirect(route('login'));$admin=User::factory()->create(['is_admin'=>true]);$this->actingAs($admin)->get(route('admin.shipments.document',$s))->assertOk()->assertSee('Justificatif d’expédition');
+  $s=$this->shipment();$this->get(route('admin.shipments.document',$s))->assertRedirect(route('login'));$admin=User::factory()->create(['is_admin'=>true]);$this->actingAs($admin)->get(route('admin.shipments.document',$s))->assertOk()->assertSee('Versandnachweis');
  }
 
  public function test_only_verified_customer_sees_shipments_matching_email(): void {
@@ -123,11 +123,11 @@ class DeliveryOperationsTest extends TestCase {
  public function test_customer_and_admin_have_separate_login_urls_and_permissions(): void {
   $customer=User::factory()->create(['email'=>'customer@example.test','role'=>'customer','is_admin'=>false,'password'=>Hash::make('motdepassefort2026')]);
   $this->get('/admin')->assertRedirect(route('login'));$this->post('/admin/login',['email'=>$customer->email,'password'=>'motdepassefort2026'])->assertSessionHasErrors('email');$this->assertGuest();
-  $this->post('/compte/connexion',['email'=>$customer->email,'password'=>'motdepassefort2026'])->assertRedirect(route('account.index'));$this->assertAuthenticatedAs($customer);$this->get('/admin')->assertForbidden();
+  $this->post(route('account.login'),['email'=>$customer->email,'password'=>'motdepassefort2026'])->assertRedirect(route('account.index'));$this->assertAuthenticatedAs($customer);$this->get('/admin')->assertForbidden();
  }
  public function test_admin_login_is_separate_from_customer_login(): void {
   $admin=User::factory()->create(['email'=>'admin@example.test','is_admin'=>true,'password'=>Hash::make('motdepassefort2026')]);
-  $this->post('/compte/connexion',['email'=>$admin->email,'password'=>'motdepassefort2026'])->assertSessionHasErrors('email');$this->assertGuest();
+  $this->post(route('account.login'),['email'=>$admin->email,'password'=>'motdepassefort2026'])->assertSessionHasErrors('email');$this->assertGuest();
   $this->post('/admin/login',['email'=>$admin->email,'password'=>'motdepassefort2026'])->assertRedirect(route('admin.index'));$this->assertAuthenticatedAs($admin);$this->get('/admin')->assertOk();
  }
 }

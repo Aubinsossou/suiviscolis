@@ -17,8 +17,8 @@ class ShippingFlowTest extends TestCase {
  }
  public function test_customer_can_calculate_review_and_confirm_a_small_parcel_only_once(): void {
   $user=$this->customer();$this->actingAs($user)->post(route('shipping.quote'),$this->details(['price_cents'=>1]))->assertRedirect(route('shipping.review'))->assertSessionHas('shipping_quote.price_cents',699);
-  $this->get(route('shipping.review'))->assertOk()->assertSee('6,99')->assertSee('TTC');$this->post(route('shipping.confirm'))->assertRedirect(route('shipping.confirmation'));$this->assertDatabaseHas('shipping_requests',['user_id'=>$user->id,'price_cents'=>699,'tax_type'=>'TTC','status'=>'nouvelle']);
-  $this->get(route('shipping.confirmation'))->assertOk()->assertSee('Demande enregistrée');$this->post(route('shipping.confirm'))->assertRedirect(route('shipping.form'));$this->assertDatabaseCount('shipping_requests',1);
+  $this->get(route('shipping.review'))->assertOk()->assertSee('6,99')->assertSee('inkl. MwSt.');$this->post(route('shipping.confirm'))->assertRedirect(route('shipping.confirmation'));$this->assertDatabaseHas('shipping_requests',['user_id'=>$user->id,'price_cents'=>699,'tax_type'=>'TTC','status'=>'nouvelle']);
+  $this->get(route('shipping.confirmation'))->assertOk()->assertSee('Anfrage gespeichert');$this->post(route('shipping.confirm'))->assertRedirect(route('shipping.form'));$this->assertDatabaseCount('shipping_requests',1);
  }
  public function test_all_shipping_contact_details_and_notes_are_required(): void {
   $this->actingAs($this->customer())->post(route('shipping.quote'),$this->details(['sender_phone'=>'','recipient_email'=>'','recipient_phone'=>'','notes'=>'']))->assertSessionHasErrors(['sender_phone','recipient_email','recipient_phone','notes']);
@@ -53,7 +53,7 @@ class ShippingFlowTest extends TestCase {
  }
  public function test_depot_receipt_payment_and_document_are_separate_steps(): void {
   $client=$this->customer();$this->actingAs($client)->post(route('shipping.quote'),$this->details())->assertRedirect();$this->post(route('shipping.confirm'))->assertRedirect();$order=ShippingRequest::firstOrFail();
-  $this->get(route('shipping.document',$order))->assertOk()->assertSee('ne constitue ni une facture');
+  $this->get(route('shipping.document',$order))->assertOk()->assertSee('nicht um eine Rechnung');
   $other=User::factory()->create(['role'=>'customer','is_admin'=>false,'is_active'=>true]);$this->actingAs($other)->get(route('shipping.document',$order))->assertForbidden();
   $admin=User::factory()->create(['is_admin'=>true,'is_active'=>true]);$this->actingAs($admin)->post(route('admin.shipping.paid',$order))->assertSessionHasErrors('shipping');
   $this->post(route('admin.shipping.convert',$order),['origin_mode'=>'malchow'])->assertSessionHasNoErrors();$order->refresh();$this->assertSame('En préparation',$order->shipment->status);
@@ -65,6 +65,6 @@ class ShippingFlowTest extends TestCase {
   $client=$this->customer();$this->actingAs($client)->get(route('admin.shipping'))->assertForbidden();
  }
  public function test_shipping_link_is_present_on_client_pages(): void {
-  $this->get('/')->assertOk()->assertSee('Expédier un colis');$this->get(route('account.login'))->assertOk()->assertSee('Expédier un colis');$this->get(route('legal.show','mentions-legales'))->assertOk()->assertSee('Expédier un colis');
+  $this->get('/')->assertOk()->assertSee('Versenden Sie ein Paket');$this->get(route('account.login'))->assertOk()->assertSee('Versenden Sie ein Paket');$this->get(route('legal.show','impressum'))->assertOk()->assertSee('Versenden Sie ein Paket');
  }
 }

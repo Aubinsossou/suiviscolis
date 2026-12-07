@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="de">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Suivi de colis et livraisons | ArkonaGo</title>
+    <title>Paketverfolgung und Lieferungen | ArkonaGo</title>
     <meta name="description"
-        content="Suivez vos colis ArkonaGo : consultez les étapes de livraison, les estimations disponibles et les informations utiles à votre envoi.">
+        content="Verfolgen Sie Ihre ArkonaGo-Sendungen und sehen Sie den aktuellen Status und die voraussichtliche Zustellung.">
     <link rel="canonical" href="{{ rtrim(config('seo.site_url'), '/') }}/">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
     <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('images/favicon-96.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/apple-touch-icon.png') }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ArkonaGo">
-    <meta property="og:title" content="Suivi de colis | ArkonaGo">
+    <meta property="og:title" content="Sendungsverfolgung | ArkonaGo">
     <meta property="og:description"
-        content="Retrouvez les étapes de vos livraisons et les informations utiles à vos colis.">
+        content="Alle Informationen und Statusmeldungen zu Ihrer Sendung.">
     <meta property="og:url" content="{{ rtrim(config('seo.site_url'), '/') }}/">
     <meta property="og:image" content="{{ rtrim(config('seo.site_url'), '/') }}/images/arkonago.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -389,8 +389,8 @@
 
     @media(max-width:700px) {
 
-        .navlinks a[href="#comment"],
-        .navlinks a[href="#suivi"] {
+        .navlinks a[href="#so-funktioniert-es"],
+        .navlinks a[href="#sendungsverfolgung"] {
             display: none
         }
 
@@ -513,71 +513,70 @@
 
 <body>
     <header>
-        <div class="wrap nav"><a class="logo" href="/" aria-label="ArkonaGo — Accueil"><img
+        <div class="wrap nav"><a class="logo" href="/" aria-label="ArkonaGo — Startseite"><img
                     src="{{ asset('images/arkonago.png') }}" alt="ArkonaGo"
                     style="display:block;width:220px;max-width:48vw;height:auto"></a>
-            <nav class="navlinks"><a href="{{ route('shipping.form') }}">Expédier un colis</a><a href="#suivi">Suivre un colis</a><a href="#comment">Comment ça marche</a><a
-                    href="{{ route('account.index') }}">Mon compte</a></nav>
+            <nav class="navlinks"><a href="{{ route('shipping.form') }}">Versenden Sie ein Paket</a><a href="#sendungsverfolgung">Verfolgen Sie ein Paket</a><a href="#so-funktioniert-es">Wie es funktioniert</a><a
+                    href="{{ route('account.index') }}">Mein Konto</a></nav>
         </div>
     </header>
     <section class="hero">
         <div class="wrap hero-grid">
             <div>
-                <div class="eyebrow">Votre colis, en toute tranquillité</div>
-                <h1>Chaque colis a<br>son histoire.</h1>
-                <p>Suivez vos livraisons ArkonaGo et retrouvez vos colis de différents transporteurs au même endroit.
+                <div class="eyebrow">Ihr Paket in aller Ruhe</div>
+                <h1>Jedes Paket hat<br>seine Geschichte.</h1>
+                <p>Verfolgen Sie Ihre ArkonaGo-Lieferungen und finden Sie Ihre Pakete von verschiedenen Spediteuren an einem Ort.
                 </p>
             </div>
             <div class="visual" aria-hidden="true">
-                <div class="float f1">✦ &nbsp;À chaque étape</div>
+                <div class="float f1">✦  Bei jedem Schritt</div>
                 <div class="parcel">📦</div>
-                <div class="float f2">● &nbsp;Suivi simplifié</div>
+                <div class="float f2">●  Vereinfachtes Tracking</div>
             </div>
         </div>
     </section>
-    <main class="wrap main" id="suivi">
+    <span id="suivi"></span><main class="wrap main" id="sendungsverfolgung">
         <div class="search">
-            <h2>Où se trouve votre colis ?</h2>
-            <p class="muted">Entrez votre numéro de suivi pour consulter les étapes de votre livraison.</p>
-            <form class="form" method="get" action="{{ route('tracking') }}#carte"><input name="tracking"
-                    value="{{ $number }}" placeholder="Ex. KS-2026-001" aria-label="Numéro de suivi" required
-                    maxlength="100"><button type="submit">Suivre mon colis &nbsp; →</button></form>
+            <h2>Wo befindet sich Ihr Paket?</h2>
+            <p class="muted">Geben Sie Ihre Sendungsverfolgungsnummer ein, um Ihren Lieferstatus anzuzeigen.</p>
+            <form class="form" method="get" action="{{ route('tracking') }}#karte"><input name="sendungsnummer"
+                    value="{{ $number }}" placeholder="Ex. KS-2026-001" aria-label="Tracking-Nummer" required
+                    maxlength="100"><button type="submit">Mein Paket verfolgen →</button></form>
         </div>
         @if($shipment)
         @if(session('report_success'))<div class="notice" role="status">{{ session('report_success') }}</div>@endif
         <div class="result">
             <div class="result-head">
                 <div>
-                    <div class="eyebrow">Suivi de votre colis</div>
+                    <div class="eyebrow">Verfolgen Sie Ihr Paket</div>
                     <h2>{{ $number }}</h2>
                     <div class="muted">Transporteur : {{ $shipment->carrier }}</div>
-                </div><span class="status">{{ $shipment->status }}</span>
+                </div><span class="status">{{ config('shipment-status-de.'.$shipment->status, $shipment->status) }}</span>
             </div>
             <div class="details">
                 <div>
-                    <small>Colis</small><strong>{{ $shipment->parcel_name ?: "Colis " . $shipment->tracking_number }}</strong>
+                    <small>Paket</small><strong>{{ $shipment->parcel_name ?: "Colis " . $shipment->tracking_number }}</strong>
                 </div>
-                <div><small>Départ</small><strong>{{ $shipment->origin }}</strong></div>
-                <div><small>Destination</small><strong>{{ $shipment->destination }}</strong></div>
-                <div><small>Livraison estimée</small><strong>@if($window = $shipment->deliveryWindow()) Du
-                        {{ $window[0]->format('d/m/Y') }} au {{ $window[1]->format('d/m/Y') }}
-                        @elseif($shipment->estimated_delivery) {{ $shipment->estimated_delivery->format('d/m/Y') }}
-                        @else À confirmer @endif</strong></div>@if($shipment->simulation_started_at &&
-                $shipment->route_geometry && $shipment->estimated_arrival_at)<div><small>Temps estimé de la
-                        tournée</small><strong><span class="eta"
-                            data-arrival="{{ $shipment->estimated_arrival_at->toIso8601String() }}">Calcul en
-                            cours</span></strong></div>@endif
+                <div><small>Abfahrt</small><strong>{{ str_replace(', Allemagne', ', Deutschland', $shipment->origin) }}</strong></div>
+                <div><small>Ziel</small><strong>{{ str_replace(', Allemagne', ', Deutschland', $shipment->destination) }}</strong></div>
+                <div><small>Voraussichtliche Lieferung</small><strong>@if($window = $shipment->deliveryWindow()) Vom
+                        {{ $window[0]->format('d.m.Y') }} bis {{ $window[1]->format('d.m.Y') }}
+                        @elseif($shipment->estimated_delivery) {{ $shipment->estimated_delivery->format('d.m.Y') }}
+                        @else Noch zu bestätigen @endif</strong></div>@if($shipment->simulation_started_at &&
+                $shipment->route_geometry && $shipment->estimated_arrival_at)<div><small>Voraussichtliche
+                        Zustellzeit</small><strong><span class="eta"
+                            data-arrival="{{ $shipment->estimated_arrival_at->toIso8601String() }}">Wird berechnet</span></strong></div>@endif
             </div>
             <script>
             function etaText() {
                 const value = document.querySelector('.eta')?.dataset.arrival;
                 if (!value) return @json($etaFallback);
                 const minutes = Math.max(0, Math.ceil((new Date(value) - Date.now()) / 60000));
-                if (!minutes) return 'Estimation dépassée ou imminente';
+                if (!minutes) return 'Voraussichtliche Zeit erreicht oder überschritten';
                 const days = Math.floor(minutes / 1440),
                     hours = Math.floor(minutes % 1440 / 60),
                     mins = minutes % 60;
-                return [days ? days + ' j' : '', hours ? hours + ' h' : '', mins ? mins + ' min' : ''].filter(Boolean)
+                return [days ? days + ' T' : '', hours ? hours + ' h' : '', mins ? mins + ' min' : ''].filter(Boolean)
                     .join(' ');
             }
 
@@ -589,14 +588,11 @@
             updateEta();
             setInterval(updateEta, 30000);
             </script>
-            <h3 id="carte" style="scroll-margin-top:24px">Position indiquée</h3>
-            <p class="muted">@if($shipment->simulation_started_at && $shipment->route_geometry) Trajet et temps de
-                conduite estimés. @elseif($shipment->latitude !== null && $shipment->longitude !== null) Position saisie
-                manuellement à titre indicatif ; elle ne représente pas une localisation GPS en direct. @else Position
-                du colis indisponible. La carte présente les informations géographiques disponibles. @endif</p>
+            <span id="carte"></span><h3 id="karte" style="scroll-margin-top:24px">Position angegeben</h3>
+            <p class="muted">@if($shipment->simulation_started_at && $shipment->route_geometry) Geschätzte Route und Fahrzeit. @elseif($shipment->latitude !== null && $shipment->longitude !== null) Manuell eingegebene Position; keine GPS-Liveposition. @else Die Paketposition ist nicht verfügbar. Die Karte zeigt die verfügbaren geografischen Informationen. @endif</p>
             <p id="distance" class="muted"></p>
             <div id="map" style="height:320px;border-radius:12px;background:#eaf5ef;margin-bottom:25px"
-                aria-label="Carte de la position indiquée"></div>
+                aria-label="Karte der angegebenen Position"></div>
             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
             <script>
             const parcel = @json($mapData);
@@ -626,10 +622,10 @@
                 });
                 const popup = document.createElement('div');
                 [
-                    ['Colis', parcel.name],
-                    ['Départ', parcel.origin],
-                    ['Livraison', parcel.destination],
-                    ['Temps estimé', null]
+                    ['Paket', parcel.name],
+                    ['Absender', parcel.origin],
+                    ['Zustellung', parcel.destination],
+                    ['Voraussichtliche Zeit', null]
                 ].forEach(([label, value]) => {
                     const row = document.createElement('p');
                     row.style.margin = '5px 0';
@@ -646,12 +642,12 @@
                 });
                 if (!hasPosition && point) {
                     const note = document.createElement('p');
-                    note.textContent = 'Zone de départ approximative ; position du colis indisponible.';
+                    note.textContent = 'Ungefähres Abfahrtsgebiet; Paketposition nicht verfügbar.';
                     popup.appendChild(note)
                 }
                 const marker = point ? L.marker(point, {
                     icon,
-                    alt: hasPosition ? 'Position indiquée du colis' : 'Zone approximative de départ'
+                    alt: hasPosition ? 'Angegebene Paketposition' : 'Ungefähres Abfahrtsgebiet'
                 }).addTo(map).bindPopup(popup).openPopup() : null;
                 if (marker && parcel.route && parcel.route.length > 1 && parcel.started && parcel.duration) {
                     const points = parcel.route;
@@ -665,7 +661,7 @@
                     });
                     L.marker(points[points.length - 1], {
                         icon: destinationIcon,
-                        alt: 'Adresse de livraison'
+                        alt: 'Lieferadresse'
                     }).addTo(map).bindPopup('Destination');
                     const lengths = [0];
                     for (let i = 1; i < points.length; i++) lengths.push(lengths[i - 1] + map.distance(points[i - 1],
@@ -682,8 +678,8 @@
                         const t = segment ? (target - lengths[i - 1]) / segment : 0;
                         marker.setLatLng([points[i - 1][0] + (points[i][0] - points[i - 1][0]) * t, points[i - 1][1] + (
                             points[i][1] - points[i - 1][1]) * t]);
-                        document.getElementById('distance').textContent = 'Distance routière restante estimée : ' +
-                            new Intl.NumberFormat('fr-FR', {
+                        document.getElementById('distance').textContent = 'Geschätzte verbleibende Straßenentfernung: ' +
+                            new Intl.NumberFormat('de-DE', {
                                 maximumFractionDigits: 1
                             }).format((total - target) / 1000) + ' km.';
                     }
@@ -693,9 +689,9 @@
                     const destination = [parcel.destLat, parcel.destLng];
                     L.marker(destination, {
                         icon: destinationIcon,
-                        alt: 'Adresse de livraison'
+                        alt: 'Lieferadresse'
                     }).addTo(map).bindPopup(parcel.destApprox ?
-                        'Destination : zone approximative, adresse exacte à confirmer' : 'Destination');
+                        'Zielgebiet nur ungefähr; genaue Adresse muss bestätigt werden' : 'Destination');
                     if (point) {
                         const line = L.polyline([point, destination], {
                             color: '#168b6c',
@@ -708,83 +704,80 @@
                         });
                         const km = map.distance(point, destination) / 1000;
                         document.getElementById('distance').textContent =
-                            'Distance à vol d’oiseau jusqu’à la destination : ' + new Intl.NumberFormat('fr-FR', {
+                            'Luftlinienentfernung zum Ziel: ' + new Intl.NumberFormat('de-DE', {
                                 maximumFractionDigits: 1
-                            }).format(km) + ' km. Ligne indicative à vol d’oiseau, pas un itinéraire routier.' + (parcel
+                            }).format(km) + ' km. Die Linie zeigt die Luftlinie, keine Straßenroute.' + (parcel
                                 .destApprox ?
-                                ' Destination située approximativement à Dörpen ; adresse exacte à confirmer.' : '');
+                                ' Zielgebiet ungefähr in Dörpen; genaue Adresse muss bestätigt werden.' : '');
                     }
                 }
             } else {
                 document.getElementById('map').textContent =
-                    'La carte est indisponible. Vérifiez votre connexion Internet.'
+                    'Die Karte ist nicht verfügbar. Bitte prüfen Sie Ihre Internetverbindung.'
             }
             </script>
             @if(\App\Models\DeliveryProof::where('shipment_id',$shipment->id)->exists()) @if(auth()->check() &&
             auth()->user()->role==='customer' && auth()->user()->is_active && auth()->user()->hasVerifiedEmail() &&
             $shipment->recipient_email && strcasecmp(auth()->user()->email,$shipment->recipient_email)===0)<p><a
                     href="{{ route('tracking.proof',$shipment->tracking_number) }}" target="_blank" rel="noopener"
-                    style="color:#147b5e;font-weight:700">Consulter la livraison enregistrée →</a></p>@else<p
-                class="muted">Pour consulter la livraison enregistrée, connectez-vous avec le compte client vérifié
-                associé au colis.</p>@endif @endif
-            <details id="demande" @if($errors->any()) open @endif
+                    style="color:#147b5e;font-weight:700">Zustellnachweis anzeigen →</a></p>@else<p
+                class="muted">Um die aufgezeichnete Lieferung anzuzeigen, melden Sie sich mit dem verifizierten Kundenkonto an
+                mit dem Paket verbunden.</p>@endif @endif
+            <details id="anfrage" @if($errors->any()) open @endif
                 style="background:#f4f8f5;border-radius:12px;padding:18px;margin:24px 0;scroll-margin-top:24px"><summary
-                    style="cursor:pointer;font-weight:700">Demander une modification de livraison</summary>
+                    style="cursor:pointer;font-weight:700">Fordern Sie eine Lieferänderung an</summary>
                 @if($errors->any())<div class="error" role="alert">
                     <ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
-                </div>@endif<p class="muted">Votre demande sera examinée par notre équipe ; son origine pourra être
-                    vérifiée avant toute modification de la livraison.</p>
+                </div>@endif<p class="muted">Ihre Anfrage wird von unserem Team geprüft. Vor einer Änderung kann eine Überprüfung erforderlich sein.</p>
                 <form method="post" action="{{ route('tracking.request',$shipment->tracking_number) }}">@csrf<label
-                        for="request-type">Type de demande</label><select id="request-type" name="type" required
+                        for="request-type">Art der Anfrage</label><select id="request-type" name="type" required
                         style="display:block;padding:10px;margin:8px 0;width:100%">
-                        <option value="changement_date">Demander une autre date</option>
-                        <option value="instruction">Ajouter une instruction</option>
-                    </select><label for="request-date">Date souhaitée si changement de date</label><input
+                        <option value="changement_date">Fordern Sie einen anderen Termin an</option>
+                        <option value="instruction">Fügen Sie eine Anweisung hinzu</option>
+                    </select><label for="request-date">Wunschtermin bei Datumsänderung</label><input
                         id="request-date" name="requested_date" type="date"
-                        style="display:block;padding:10px;margin:8px 0;width:100%"><label for="request-postal">Code
-                        postal de livraison</label><input id="request-postal" name="postal_code"
+                        style="display:block;padding:10px;margin:8px 0;width:100%"><label for="request-postal">Postleitzahl der Lieferadresse</label><input id="request-postal" name="postal_code"
                         autocomplete="postal-code" maxlength="20" required
                         style="display:block;padding:10px;margin:8px 0;width:100%"><label
-                        for="request-message">Précisions</label><textarea id="request-message" name="message"
+                        for="request-message">Details</label><textarea id="request-message" name="message"
                         minlength="5" maxlength="1000" required
                         style="display:block;width:100%;padding:10px;margin:8px 0;min-height:80px">{{ old('message') }}</textarea><button
                         type="submit"
-                        style="background:#167f63;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer">Envoyer
-                        la demande</button></form>
+                        style="background:#167f63;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer">Anfrage
+                        senden</button></form>
             </details>
-            <div style="background:#f4f8f5;border-radius:12px;padding:18px;margin:24px 0"><strong>Un problème avec votre
-                    livraison ?</strong>
-                <p class="muted">Si votre colis n’est pas arrivé, vous pouvez nous le signaler.</p><a
+            <div style="background:#f4f8f5;border-radius:12px;padding:18px;margin:24px 0"><strong>Ein Problem mit Ihrer
+                    Lieferung?</strong>
+                <p class="muted">Wenn Ihr Paket nicht angekommen ist, können Sie uns benachrichtigen.</p><a
                     style="color:#147b5e;font-weight:700"
-                    href="{{ route('report.create',$shipment->tracking_number) }}">Signaler un colis non reçu →</a>
+                    href="{{ route('report.create',$shipment->tracking_number) }}">Melden Sie ein nicht erhaltenes Paket →</a>
             </div>
-            <h3>Historique du colis</h3>@foreach($shipment->events as $event)<div class="event">
-                <strong>{{ $event->status }}</strong>
-                <p class="muted">{{ $event->description }}</p>
-                <time>{{ $event->occurred_at->format('d/m/Y à H:i') }}</time>
+            <h3>Paketverlauf</h3>@foreach($shipment->events as $event)<div class="event">
+                <strong>{{ config('shipment-status-de.'.$event->status, $event->status) }}</strong>
+                <p class="muted">{{ config('shipment-descriptions-de')[$event->description] ?? $event->description }}</p>
+                <time>{{ $event->occurred_at->format('d.m.Y H:i') }}</time>
             </div>@endforeach
         </div>
-        @elseif($searched)<div id="carte" class="error" style="scroll-margin-top:24px" role="alert">Aucun colis ne
-            correspond à « {{ $number }} ».</div>@endif
-        <section class="section" id="comment">
-            <div class="eyebrow">Simple et pratique</div>
-            <h2>Un suivi à chaque étape.</h2>
-            <p class="muted">Tout ce qu’il vous faut pour garder un œil sur vos livraisons.</p>
+        @elseif($searched)<span id="carte"></span><div id="karte" class="error" style="scroll-margin-top:24px" role="alert">Keine Sendung mit der Nummer « {{ $number }} » gefunden.</div>@endif
+        <span id="comment"></span><section class="section" id="so-funktioniert-es">
+            <div class="eyebrow">Einfach und praktisch</div>
+            <h2>Sendungsverfolgung bei jedem Schritt.</h2>
+            <p class="muted">Alles, was Sie brauchen, um Ihre Lieferungen im Auge zu behalten.</p>
             <div class="cards">
                 <article class="card">
                     <div class="icon">⌕</div>
-                    <h3>Un numéro suffit</h3>
-                    <p class="muted">Saisissez votre numéro de suivi pour retrouver les informations de votre colis.</p>
+                    <h3>Eine Sendungsnummer genügt</h3>
+                    <p class="muted">Geben Sie Ihre Sendungsverfolgungsnummer ein, um Ihre Paketinformationen zu finden.</p>
                 </article>
                 <article class="card">
                     <div class="icon">↗</div>
-                    <h3>Suivez son parcours</h3>
-                    <p class="muted">Consultez les étapes de prise en charge et d’acheminement de votre livraison.</p>
+                    <h3>Den Weg verfolgen</h3>
+                    <p class="muted">Sehen Sie die einzelnen Schritte Ihrer Sendung.</p>
                 </article>
                 <article class="card">
                     <div class="icon">◇</div>
-                    <h3>Plusieurs transporteurs</h3>
-                    <p class="muted">Consultez le parcours de vos livraisons en un seul endroit.</p>
+                    <h3>Mehrere Versanddienstleister</h3>
+                    <p class="muted">Sehen Sie sich Ihre Lieferreise an einem Ort an.</p>
                 </article>
             </div>
         </section>
