@@ -29,6 +29,9 @@
         box-sizing: border-box
     }
 
+    .report-link { display:inline-block; background:#b42318; color:#fff; padding:12px 16px; border-radius:8px; font-weight:700; text-decoration:none; }
+    .report-link:hover { background:#8f1d14; }
+    .report-link:focus-visible { outline:3px solid #202b29; outline-offset:3px; }
     body {
         margin: 0;
         background: #f8f8f5;
@@ -749,7 +752,7 @@
             <div style="background:#f4f8f5;border-radius:12px;padding:18px;margin:24px 0"><strong>Ein Problem mit Ihrer
                     Lieferung?</strong>
                 <p class="muted">Wenn Ihr Paket nicht angekommen ist, können Sie uns benachrichtigen.</p><a
-                    style="color:#147b5e;font-weight:700"
+                    class="report-link"
                     href="{{ route('report.create',$shipment->tracking_number) }}">Melden Sie ein nicht erhaltenes Paket →</a>
             </div>
             <h3>Paketverlauf</h3>@foreach($shipment->events as $event)<div class="event">
