@@ -10,6 +10,6 @@ class DispatchEmailTest extends TestCase {
   $mail=new ShipmentDispatched($shipment);
   $html=$mail->render();$this->assertStringContainsString('TEST-123',$html);$this->assertStringContainsString('Berlin',$html);
   $this->assertCount(1,$mail->attachments());
-  $pdf=Pdf::loadView('emails.shipment-receipt',['shipment'=>$shipment])->setPaper('a4')->output();$this->assertStringStartsWith('%PDF-',$pdf);
+  $pdf=Pdf::loadView('emails.shipment-receipt',['shipment'=>$shipment])->setPaper('a4')->output();$this->assertStringStartsWith('%PDF-',$pdf);$this->assertStringContainsString('/Subtype /Image',$pdf);
  }
 }

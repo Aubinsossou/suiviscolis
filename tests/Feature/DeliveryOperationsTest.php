@@ -77,7 +77,7 @@ class DeliveryOperationsTest extends TestCase {
   $this->assertDatabaseMissing('delivery_proofs',['shipment_id'=>$s->id]);
  }
  public function test_dispatch_document_requires_admin_login(): void {
-  $s=$this->shipment();$this->get(route('admin.shipments.document',$s))->assertRedirect(route('login'));$admin=User::factory()->create(['is_admin'=>true]);$this->actingAs($admin)->get(route('admin.shipments.document',$s))->assertOk()->assertSee('Versandnachweis');
+  $s=$this->shipment();$this->get(route('admin.shipments.document',$s))->assertRedirect(route('login'));$admin=User::factory()->create(['is_admin'=>true]);$this->actingAs($admin)->get(route('admin.shipments.document',$s))->assertOk()->assertSee('Versandnachweis')->assertSee('images/arkonago.png')->assertDontSee('freundlicher')->assertDontSee('kinderschatz');
  }
 
  public function test_only_verified_customer_sees_shipments_matching_email(): void {

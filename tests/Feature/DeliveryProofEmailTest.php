@@ -19,7 +19,7 @@ class DeliveryProofEmailTest extends TestCase {
   $this->assertDatabaseHas('delivery_proof_notifications',['shipment_id'=>$shipment->id,'audience'=>'client','status'=>'accepted']);$this->assertDatabaseHas('delivery_proof_notifications',['shipment_id'=>$shipment->id,'audience'=>'admin','status'=>'accepted']);
   app(DeliveryProofSender::class)->send($shipment->fresh());Mail::assertSent(DeliveryConfirmed::class,2);
   $proof=$shipment->fresh()->deliveryProof;$mail=new DeliveryConfirmed($shipment,$proof);$this->assertStringContainsString('KS-DELIVERY-TEST',$mail->render());$this->assertCount(1,$mail->attachments());
-  $pdf=\Barryvdh\DomPDF\Facade\Pdf::loadView('emails.delivery-proof-pdf',compact('shipment','proof'))->output();$this->assertStringStartsWith('%PDF-',$pdf);
+  $pdf=\Barryvdh\DomPDF\Facade\Pdf::loadView('emails.delivery-proof-pdf',compact('shipment','proof'))->output();$this->assertStringStartsWith('%PDF-',$pdf);$this->assertStringContainsString('/Subtype /Image',$pdf);
  }
  public function test_unconfigured_mail_does_not_undo_delivery(): void {
   config(['mail.default'=>'log','mail.delivery_admin_address'=>'admin@example.test']);$driver=User::factory()->create(['role'=>'driver','is_admin'=>false,'is_active'=>true]);

@@ -2,7 +2,9 @@
 namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 class Shipment extends Model {
+ use SoftDeletes;
  protected $guarded = [];
  protected function casts(): array { return ['delivery_code_encrypted' => 'encrypted', 'estimated_delivery' => 'date', 'simulated' => 'boolean', 'estimated_arrival_at' => 'datetime', 'route_geometry' => 'array', 'simulation_started_at' => 'datetime', 'dispatched_at' => 'datetime', 'dispatch_email_accepted_at' => 'datetime', 'pickup_date' => 'date', 'draft_route_geometry' => 'array']; }
  public function deliveryWindow(): ?array {

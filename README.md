@@ -90,3 +90,9 @@ Après vérification du domaine dans Resend et création d’une clé API, rense
 - Les politiques allemandes sont issues d’une traduction automatique et nécessitent une relecture linguistique et juridique par une personne qualifiée avant publication. Compléter les informations et conditions réellement applicables. Les pages juridiques restent actuellement en `noindex`.
 - La position et les itinéraires du service actuel utilisent des estimations et ne constituent pas un suivi GPS réel. Les transporteurs tiers ne sont pas connectés par API. Ne pas les présenter comme tels. Le paiement est enregistré manuellement et les tarifs sont à valider ; la confirmation de livraison utilise un code communiqué manuellement.
 - Vérifier avec l’entreprise les horaires et modalités réels du dépôt de Malchow avant d’orienter des clients. Tester un envoi complet, y compris la notification, la remise et la restauration des sauvegardes, avant ouverture au public.
+
+## Création d’un trajet et corbeille
+
+Dans l’administration, renseigner l’adresse complète, calculer l’itinéraire, vérifier la carte et ajuster le temps de trajet. Les délais en jours ouvrés restent distincts du temps de trajet. L’e-mail est envoyé uniquement si la case est cochée ; le démarrage est enregistré même si son envoi ne peut pas être confirmé. Le devis de trajet expire après 30 minutes et doit être recalculé après modification de l’adresse. Geoapify doit être configuré.
+
+Un administrateur peut placer un colis et son trajet en corbeille : ils disparaissent du suivi public et peuvent être restaurés avec leur numéro et leur historique. Les enregistrements associés restent en base ; il ne s’agit pas d’un effacement définitif. Lors du déploiement exécuter `php artisan migrate --force` avant d’utiliser ces fonctions.
