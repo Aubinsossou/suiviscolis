@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreShippingQuoteRequest;
 use App\Models\ShippingRate;
 use App\Models\ShippingRequest;
+use App\Services\AdminActivityNotifier;
 use App\Services\ShippingRateCalculator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -68,6 +69,10 @@ class CustomerShippingController extends Controller
             return redirect()->route('shipping.form')->withInput($quote['data'])->withErrors(['rate' => 'Der Tarif hat sich geändert oder ist nicht mehr verfügbar. Bitte berechnen Sie den Preis erneut.']);
         }
         $request->session()->forget('shipping_quote');
+
+        if ($order->wasRecentlyCreated) {
+            app(AdminActivityNotifier::class)->shippingRequested($order);
+        }
 
         return redirect()->route('shipping.confirmation')->with('shipping_reference', $order->reference);
     }

@@ -63,8 +63,8 @@ class DeliveryOperationsTest extends TestCase {
  }
  public function test_starting_a_tour_only_sends_email_when_checkbox_is_selected(): void {
   Mail::fake();config(['mail.default'=>'smtp']);$admin=User::factory()->create(['is_admin'=>true]);$draft=['draft_route_geometry'=>[[52.58,13.58],[52.6,13.6]],'draft_route_seconds'=>600,'draft_destination_latitude'=>52.6,'draft_destination_longitude'=>13.6];
-  $first=$this->shipment($draft);$this->actingAs($admin)->post(route('admin.delivery.start',$first),['delivery_minutes'=>30])->assertRedirect();Mail::assertNothingSent();
-  $second=$this->shipment(array_merge($draft,['tracking_number'=>'KS-MAIL-SECOND']));$this->actingAs($admin)->post(route('admin.delivery.start',$second),['delivery_minutes'=>30,'send_email'=>1,'recipient_email'=>'client@example.test'])->assertRedirect();Mail::assertSent(\App\Mail\ShipmentDispatched::class,1);
+  $first=$this->shipment($draft);$this->actingAs($admin)->post(route('admin.delivery.start',$first),['delivery_minutes'=>30])->assertRedirect();Mail::assertNotSent(\App\Mail\ShipmentDispatched::class);Mail::assertSent(\App\Mail\AdminRouteStarted::class,1);
+  $second=$this->shipment(array_merge($draft,['tracking_number'=>'KS-MAIL-SECOND']));$this->actingAs($admin)->post(route('admin.delivery.start',$second),['delivery_minutes'=>30,'send_email'=>1,'recipient_email'=>'client@example.test'])->assertRedirect();Mail::assertSent(\App\Mail\ShipmentDispatched::class,1);Mail::assertSent(\App\Mail\AdminRouteStarted::class,2);
  }
  public function test_delivery_code_is_required_and_can_only_be_used_once(): void {
   $driver=User::factory()->create(['role'=>'driver','is_admin'=>false]);$s=$this->shipment(['driver_id'=>$driver->id,'status'=>'En cours de livraison','delivery_code_hash'=>Hash::make('246810')]);

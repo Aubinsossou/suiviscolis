@@ -1,6 +1,7 @@
 <?php
 namespace Tests\Feature;
 use App\Mail\ShipmentDispatched;
+use App\Mail\AdminRouteStarted;
 use App\Models\Shipment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,7 +25,7 @@ class AdminShipmentWorkflowTest extends TestCase {
  public function test_preview_cannot_be_used_after_changing_address_and_email_is_optional(): void {
   Mail::fake();$admin=User::factory()->create(['is_admin'=>true,'is_active'=>true]);$this->actingAs($admin);$this->setupRoute();$token=$this->postJson(route('admin.route-preview'),['destination'=>$this->fields()['destination']])->json('token');
   $this->post(route('admin.store'),$this->fields(['route_token'=>$token,'destination'=>'Adresse différente, Allemagne']))->assertSessionHasErrors('route');$this->assertDatabaseCount('shipments',0);
-  $this->post(route('admin.store'),$this->fields(['route_token'=>$token,'recipient_email'=>null]))->assertSessionHasNoErrors();Mail::assertNothingSent();
+  $this->post(route('admin.store'),$this->fields(['route_token'=>$token,'recipient_email'=>null]))->assertSessionHasNoErrors();Mail::assertNotSent(ShipmentDispatched::class);Mail::assertSent(AdminRouteStarted::class,1);
  }
  public function test_only_admin_can_delete_and_restore_without_losing_history(): void {
   $admin=User::factory()->create(['is_admin'=>true,'is_active'=>true]);$client=User::factory()->create(['role'=>'customer','is_admin'=>false,'is_active'=>true]);

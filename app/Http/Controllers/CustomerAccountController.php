@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Shipment;
 use App\Models\ShippingRequest;
 use App\Models\User;
+use App\Services\AdminActivityNotifier;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
@@ -24,6 +25,7 @@ class CustomerAccountController extends Controller
         $user = User::create($data);
         auth()->login($user);
         $request->session()->regenerate();
+        app(AdminActivityNotifier::class)->customerRegistered($user);
         try {
             $user->sendEmailVerificationNotification();
         } catch (\Throwable $e) {

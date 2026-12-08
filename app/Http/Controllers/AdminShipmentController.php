@@ -6,6 +6,7 @@ use App\Http\Requests\StoreAdminShipmentRequest;
 use App\Models\DeliveryProof;
 use App\Models\Shipment;
 use App\Models\User;
+use App\Services\AdminActivityNotifier;
 use App\Services\DispatchEmailSender;
 use App\Services\StatusNotificationSender;
 use Illuminate\Contracts\Encryption\DecryptException;
@@ -96,8 +97,9 @@ class AdminShipmentController extends Controller
             return back()->withInput()->withErrors(['route' => 'Ce trajet a déjà été créé ou ce numéro de suivi est déjà utilisé. Vérifiez la liste des colis.']);
         }
         $request->session()->forget('admin_route_preview');
+        app(AdminActivityNotifier::class)->routeStarted($shipment);
         if (! $shouldSend) {
-            return redirect()->route('admin.index')->with('success', 'Colis créé et trajet démarré. Aucun e-mail demandé.');
+            return redirect()->route('admin.index')->with('success', 'Colis créé et trajet démarré. Aucun e-mail demandé pour le destinataire.');
         }
         $result = $sender->send($shipment);
 

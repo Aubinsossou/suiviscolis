@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Shipment;
+use App\Services\AdminActivityNotifier;
 use App\Services\DispatchEmailSender;
 use App\Services\RoutePreview;
 use Illuminate\Http\Client\ConnectionException;
@@ -127,8 +128,9 @@ class AdminRouteController extends Controller
         if (! $started) {
             return back()->withErrors(['route' => 'Une tournée est déjà en cours. Vous pouvez modifier son temps restant.']);
         }
+        app(AdminActivityNotifier::class)->routeStarted($shipment->fresh());
         if (! $shouldSend) {
-            return back()->with('success', 'Estimation de tournée démarrée. Aucun e-mail n’a été envoyé.');
+            return back()->with('success', 'Estimation de tournée démarrée. Aucun e-mail demandé pour le destinataire.');
         }
         $result = $sender->send($shipment->fresh());
         if ($result === 'accepted') {

@@ -3,9 +3,11 @@ namespace Tests\Feature;
 use App\Models\ShippingRate;
 use App\Models\ShippingRequest;
 use App\Models\User;
+use App\Mail\AdminShippingRequested;
 use Database\Seeders\ShippingRateSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 class ShippingFlowTest extends TestCase {
  use RefreshDatabase;
@@ -32,8 +34,11 @@ class ShippingFlowTest extends TestCase {
   $this->actingAs($this->customer())->post(route('shipping.quote'),$this->details(['sender_country'=>'FR']))->assertRedirect()->assertSessionHasErrors('rate');$this->assertDatabaseCount('shipping_requests',0);
  }
  public function test_repeated_confirmation_with_same_quote_does_not_duplicate_request(): void {
+  Mail::fake(); config(['mail.delivery_admin_address'=>'admin@example.test']);
   $user=$this->customer();$this->actingAs($user)->post(route('shipping.quote'),$this->details())->assertRedirect();$quote=session('shipping_quote');
   $this->post(route('shipping.confirm'))->assertRedirect(route('shipping.confirmation'));$this->withSession(['shipping_quote'=>$quote])->post(route('shipping.confirm'))->assertRedirect(route('shipping.confirmation'));$this->assertDatabaseCount('shipping_requests',1);
+  Mail::assertSent(AdminShippingRequested::class, fn ($mail) => $mail->hasTo('admin@example.test') && $mail->order->reference === ShippingRequest::first()->reference);
+  Mail::assertSent(AdminShippingRequested::class, 1);
  }
  public function test_admin_can_update_rate_and_new_quotes_use_the_new_price(): void {
   $admin=User::factory()->create(['is_admin'=>true,'is_active'=>true]);$rate=ShippingRate::where('price_cents',699)->firstOrFail();
