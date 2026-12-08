@@ -643,14 +643,14 @@ body{background:var(--ag-paper);color:var(--ag-ink)}header{border-bottom:2px sol
                     <span class="map-source-status"><i></i>@if($shipment->simulation_started_at && $shipment->route_geometry) Geschätzte Route · keine Live-GPS-Daten @elseif($shipment->latitude !== null && $shipment->longitude !== null) Gespeicherte Position · kein Live-GPS @else Keine Paketposition verfügbar @endif</span>
                 </div>
                 <div class="map-switch" role="group" aria-label="Kartenansicht">
-                    <button type="button" class="map-view-button @if(!$has3dRoute)is-active @endif" data-map-view="2d" aria-pressed="{{ $has3dRoute ? 'false' : 'true' }}">Karte</button>
-                    <button type="button" class="map-view-button @if($has3dRoute)is-active @endif" data-map-view="3d" aria-pressed="{{ $has3dRoute ? 'true' : 'false' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>Perspektive 3D</button>
+                    <button type="button" class="map-view-button is-active" data-map-view="2d" aria-pressed="true">Karte</button>
+                    <button type="button" class="map-view-button" data-map-view="3d" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>Perspektive 3D</button>
                 </div>
             </div>
             <p id="distance" class="muted"></p>
             <div class="map-frame">
-                <div id="map" @if($has3dRoute) hidden @endif aria-label="Karte der angegebenen Position"></div>
-                <div id="map3d" class="map3d" @if(!$has3dRoute) hidden @endif aria-label="Isometrische Kartenansicht der gespeicherten Route"></div>
+                <div id="map" aria-label="Karte der angegebenen Position"></div>
+                <div id="map3d" class="map3d" hidden aria-label="Isometrische Kartenansicht der gespeicherten Route"></div>
             </div>
             <div class="map-note"><span>@if($has3dRoute) Die Perspektive folgt den gespeicherten Routenpunkten. @elseif($shipment->latitude !== null && $shipment->longitude !== null && $shipment->destination_latitude !== null && $shipment->destination_longitude !== null) Die gestrichelte Verbindung zeigt die Luftlinie zwischen den gespeicherten Koordinaten. @elseif($shipment->latitude !== null && $shipment->longitude !== null) Angezeigt wird der gespeicherte Punkt, keine laufende GPS-Position. @else Keine Koordinaten verfügbar. @endif</span><strong>@if($has3dRoute) Geschätzte Route · nicht GPS-live @elseif($shipment->latitude !== null && $shipment->longitude !== null) Gespeicherte Position · nicht GPS-live @else Schematische Kartenansicht @endif</strong></div>
             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -682,6 +682,7 @@ body{background:var(--ag-paper);color:var(--ag-ink)}header{border-bottom:2px sol
                     iconAnchor: [21, 21]
                 });
                 const popup = document.createElement('div');
+                popup.style.overflowWrap = 'anywhere';
                 [
                     ['Paket', parcel.name],
                     ['Absender', parcel.origin],
@@ -709,7 +710,11 @@ body{background:var(--ag-paper);color:var(--ag-ink)}header{border-bottom:2px sol
                 const marker = point ? L.marker(point, {
                     icon,
                     alt: hasPosition ? 'Angegebene Paketposition' : 'Ungefähres Abfahrtsgebiet'
-                }).addTo(map).bindPopup(popup).openPopup() : null;
+                }).addTo(map).bindPopup(popup, {
+                    minWidth: Math.min(280, Math.max(160, document.querySelector('.map-frame').clientWidth - 80)),
+                    maxWidth: 320,
+                    maxHeight: 260
+                }).openPopup() : null;
                 if (marker && parcel.route && parcel.route.length > 1 && parcel.started && parcel.duration) {
                     const points = parcel.route;
                     const line = L.polyline(points, {
