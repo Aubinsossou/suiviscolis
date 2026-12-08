@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminContactController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminPartnerController;
 use App\Http\Controllers\AdminRouteController;
 use App\Http\Controllers\AdminShipmentController;
 use App\Http\Controllers\AdminShippingController;
@@ -97,6 +98,12 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::get('/contacts', [AdminContactController::class, 'contacts'])->name('admin.contacts');
         Route::post('/contacts/{contact}/statut', [AdminContactController::class, 'contactsStatus'])->name('admin.contacts.status');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.index');
+        Route::get('/partenaires', [AdminPartnerController::class, 'index'])->name('admin.partners');
+        Route::post('/partenaires', [AdminPartnerController::class, 'store'])->name('admin.partners.store');
+        Route::post('/partenaires/{partner}', [AdminPartnerController::class, 'update'])->name('admin.partners.update');
+        Route::post('/partenaires/{partner}/boutiques', [AdminPartnerController::class, 'storeSite'])->name('admin.partner-sites.store');
+        Route::post('/boutiques/{site}', [AdminPartnerController::class, 'updateSite'])->name('admin.partner-sites.update');
+        Route::post('/shipments/{shipment}/source', [AdminPartnerController::class, 'assign'])->name('admin.shipments.source');
         Route::get('/corbeille', [AdminShipmentController::class, 'shipmentsTrash'])->name('admin.shipments.trash');
         Route::delete('/shipments/{shipment}', [AdminShipmentController::class, 'shipmentsDelete'])->name('admin.shipments.delete');
         Route::post('/corbeille/{id}/restaurer', [AdminShipmentController::class, 'shipmentsRestore'])->whereNumber('id')->name('admin.shipments.restore');

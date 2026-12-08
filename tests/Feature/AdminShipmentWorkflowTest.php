@@ -27,6 +27,13 @@ class AdminShipmentWorkflowTest extends TestCase {
   $this->post(route('admin.store'),$this->fields(['route_token'=>$token,'destination'=>'Adresse différente, Allemagne']))->assertSessionHasErrors('route');$this->assertDatabaseCount('shipments',0);
   $this->post(route('admin.store'),$this->fields(['route_token'=>$token,'recipient_email'=>null]))->assertSessionHasNoErrors();Mail::assertNotSent(ShipmentDispatched::class);Mail::assertSent(AdminRouteStarted::class,1);
  }
+ public function test_new_shipment_can_be_assigned_to_a_partner_site(): void {
+  Mail::fake();$admin=User::factory()->create(['is_admin'=>true,'is_active'=>true]);$this->actingAs($admin);$this->setupRoute();
+  $partner=\App\Models\Partner::create(['name'=>'Partenaire']);$site=$partner->sites()->create(['name'=>'Boutique']);
+  $token=$this->postJson(route('admin.route-preview'),['destination'=>$this->fields()['destination']])->json('token');
+  $this->post(route('admin.store'),$this->fields(['route_token'=>$token,'source_type'=>'partner','partner_id'=>$partner->id,'partner_site_id'=>$site->id]))->assertSessionHasNoErrors();
+  $this->assertDatabaseHas('shipments',['partner_id'=>$partner->id,'partner_site_id'=>$site->id,'source_type'=>'partner']);
+ }
  public function test_only_admin_can_delete_and_restore_without_losing_history(): void {
   $admin=User::factory()->create(['is_admin'=>true,'is_active'=>true]);$client=User::factory()->create(['role'=>'customer','is_admin'=>false,'is_active'=>true]);
   $s=Shipment::create(['tracking_number'=>'KS-ARCHIVE','parcel_name'=>'Test','origin'=>'Malchow','destination'=>'Berlin','carrier'=>'ArkonaGo','status'=>'En transit']);$s->events()->create(['status'=>'En transit','description'=>'Test','occurred_at'=>now()]);

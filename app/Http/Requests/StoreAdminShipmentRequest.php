@@ -2,9 +2,7 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class StoreAdminShipmentRequest extends FormRequest
+class StoreAdminShipmentRequest extends ShipmentSourceRequest
 {
     public function authorize(): bool
     {
@@ -13,7 +11,7 @@ class StoreAdminShipmentRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        return parent::rules() + [
             'parcel_name' => 'required|string|max:150',
             'recipient_email' => 'nullable|email|max:255|required_if:send_email,1',
             'send_email' => 'nullable|boolean',
