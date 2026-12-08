@@ -79,6 +79,12 @@ class DeliveryOperationsTest extends TestCase {
  public function test_dispatch_document_requires_admin_login(): void {
   $s=$this->shipment();$this->get(route('admin.shipments.document',$s))->assertRedirect(route('login'));$admin=User::factory()->create(['is_admin'=>true]);$this->actingAs($admin)->get(route('admin.shipments.document',$s))->assertOk()->assertSee('Versandnachweis')->assertSee('images/arkonago.png')->assertDontSee('freundlicher')->assertDontSee('kinderschatz')->assertDontSee('Handelsrechnung')->assertDontSee('Nachweis der Übergabe');
  }
+ public function test_thermal_dispatch_receipt_is_admin_only_and_shows_shipment_details(): void {
+  $s=$this->shipment();$url=route('admin.shipments.document',['shipment'=>$s,'format'=>'thermal']);
+  $this->get($url)->assertRedirect(route('login'));
+  $admin=User::factory()->create(['is_admin'=>true]);
+  $this->actingAs($admin)->get($url)->assertOk()->assertSee('58mm auto')->assertSee($s->tracking_number)->assertSee('Contenu privé')->assertSee('Adresse privée 123')->assertDontSee('Handelsrechnung');
+ }
 
  public function test_only_verified_customer_sees_shipments_matching_email(): void {
   $user=User::factory()->unverified()->create(['role'=>'customer','is_admin'=>false,'email'=>'client@example.test']);$this->shipment(['recipient_email'=>$user->email]);

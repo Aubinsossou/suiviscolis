@@ -40,9 +40,13 @@ class AdminShipmentController extends Controller
         return redirect()->route('admin.shipments.trash')->with('success', 'Colis restauré avec son numéro et son historique.');
     }
 
-    public function shipmentsDocument(Shipment $shipment)
+    public function shipmentsDocument(Request $request, Shipment $shipment)
     {
-        return view('admin.shipment-document', compact('shipment'));
+        $view = $request->query('format') === 'thermal'
+            ? 'admin.shipment-document-thermal'
+            : 'admin.shipment-document';
+
+        return view($view, compact('shipment'));
     }
 
     public function notifications(Request $request, Shipment $shipment)
