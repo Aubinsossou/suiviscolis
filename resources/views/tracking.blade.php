@@ -669,6 +669,34 @@ body{background:var(--ag-paper);color:var(--ag-ink)}header{border-bottom:2px sol
                     maxZoom: 19,
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Powered by <a href="https://www.geoapify.com/">Geoapify</a>'
                 }).addTo(map);
+                const attribution = map.attributionControl.getContainer();
+                const attributionText = document.createElement('span');
+                while (attribution.firstChild) attributionText.appendChild(attribution.firstChild);
+                attributionText.hidden = true;
+                const attributionToggle = document.createElement('button');
+                attributionToggle.type = 'button';
+                attributionToggle.textContent = 'ⓘ';
+                attributionToggle.setAttribute('aria-label', 'Kartennachweise anzeigen');
+                attributionToggle.setAttribute('aria-expanded', 'false');
+                Object.assign(attributionToggle.style, {
+                    border: '0',
+                    background: 'transparent',
+                    cursor: 'pointer',
+                    color: '#333',
+                    fontSize: '16px',
+                    lineHeight: '1',
+                    padding: '2px 5px'
+                });
+                attribution.append(attributionText, attributionToggle);
+                L.DomEvent.disableClickPropagation(attributionToggle);
+                attributionToggle.addEventListener('click', () => {
+                    const hidden = !attributionText.hidden;
+                    attributionText.hidden = hidden;
+                    attributionToggle.textContent = hidden ? 'ⓘ' : '×';
+                    attributionToggle.setAttribute('aria-expanded', String(!hidden));
+                    attributionToggle.setAttribute('aria-label', hidden ? 'Kartennachweise anzeigen' :
+                        'Kartennachweise ausblenden');
+                });
                 const icon = L.divIcon({
                     className: 'parcel-map-icon',
                     html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 12 3l9 4v10l-9 4-9-4V7Z" fill="white" stroke="#087342" stroke-width="1.8"/><path d="m3 7 9 4 9-4M12 11v10M7 5l9 4" fill="none" stroke="#087342" stroke-width="1.6"/></svg>',
