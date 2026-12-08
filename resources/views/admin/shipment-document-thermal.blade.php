@@ -19,7 +19,7 @@
         .tracking { font-size: 14px; font-weight: bold; }
         .muted { font-size: 10px; }
         @media print {
-            @page { size: 58mm auto; margin: 0; }
+            @page { size: 58mm 210mm; margin: 0; }
             body { background: white; }
             .toolbar { display: none; }
             .receipt { width: 100%; max-width: 58mm; margin: 0; padding: 2mm; }
@@ -29,7 +29,7 @@
 <body>
 <div class="toolbar">
     <p><a href="{{ route('admin.shipments.document', $shipment) }}">← Zum A4-Versandnachweis</a></p>
-    <p>Für einen 58-mm-Thermodrucker: Wählen Sie im Druckdialog das passende Papierformat und prüfen Sie die Vorschau.</p>
+    <p>Für einen 58-mm-Thermodrucker: Wählen Sie das passende Papierformat, stellen Sie die Skalierung auf 100 % und prüfen Sie die Vorschau.</p>
     <button type="button" onclick="window.print()">Thermobeleg drucken</button>
 </div>
 <main class="receipt">

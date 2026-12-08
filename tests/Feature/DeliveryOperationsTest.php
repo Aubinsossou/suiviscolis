@@ -83,7 +83,7 @@ class DeliveryOperationsTest extends TestCase {
   $s=$this->shipment();$url=route('admin.shipments.document',['shipment'=>$s,'format'=>'thermal']);
   $this->get($url)->assertRedirect(route('login'));
   $admin=User::factory()->create(['is_admin'=>true]);
-  $this->actingAs($admin)->get($url)->assertOk()->assertSee('58mm auto')->assertSee($s->tracking_number)->assertSee('Contenu privé')->assertSee('Adresse privée 123')->assertDontSee('Handelsrechnung');
+  $this->actingAs($admin)->get($url)->assertOk()->assertSee('58mm 210mm')->assertSee('lang="de"',false)->assertSee('Versandnachweis')->assertSee($s->tracking_number)->assertSee('Contenu privé')->assertSee('Adresse privée 123')->assertDontSee('Handelsrechnung');
  }
 
  public function test_only_verified_customer_sees_shipments_matching_email(): void {
