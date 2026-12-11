@@ -640,7 +640,11 @@ body{background:var(--ag-paper);color:var(--ag-ink)}header{border-bottom:2px sol
             <div class="map-toolbar">
                 <div class="map-source">
                     <span class="map-kicker">ARKONAGO · SENDUNGSATLAS</span>
-                    <span class="map-source-status"><i></i>@if($shipment->simulation_started_at && $shipment->route_geometry) Geschätzte Route · keine Live-GPS-Daten @elseif($shipment->latitude !== null && $shipment->longitude !== null) Gespeicherte Position · kein Live-GPS @else Keine Paketposition verfügbar @endif</span>
+                    @if($shipment->simulation_started_at && $shipment->route_geometry)
+                    <span class="map-source-status"><i></i>Geschätzte Route · keine Live-GPS-Daten</span>
+                    @elseif($shipment->latitude === null || $shipment->longitude === null)
+                    <span class="map-source-status"><i></i>Keine Paketposition verfügbar</span>
+                    @endif
                 </div>
                 <div class="map-switch" role="group" aria-label="Kartenansicht">
                     <button type="button" class="map-view-button is-active" data-map-view="2d" aria-pressed="true">Karte</button>
